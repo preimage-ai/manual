@@ -1,0 +1,10 @@
+:root {
+	--sl-font: 'Roboto Flex', sans-serif;
+	--sl-color-text-accent: #95abef;
+	--sl-color-accent-low: #23387c;
+}
+
+a {
+	color: inherit;
+	background: inherit;
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="317.977" height="309.488" viewBox="0 0 317.977 309.488">
+  <defs>
+    <linearGradient id="linear-gradient" x1="-0.639" y1="-0.351" x2="1" y2="1.215" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#00dcff"/>
+      <stop offset="1" stop-color="#0080ff"/>
+    </linearGradient>
+  </defs>
+  <g id="preimage_favicon" data-name="preimage favicon" transform="translate(0.5 0.567)">
+    <g id="Group_2211" data-name="Group 2211" transform="translate(0 0)">
+      <path id="Path_7022" data-name="Path 7022" d="M165.945,624.869l-23.322-13.212.046-223.786,106.668-57.34L459.029,441.6,239.97,557.075l.1-28.523L406.733,441.6,249.324,359l-81.65,43.743Z" transform="translate(-142.623 -330.531)" stroke="rgba(0,0,0,0)" stroke-width="1" fill="url(#linear-gradient)"/>
+    </g>
+    <g id="Group_2212" data-name="Group 2212" transform="translate(48.853 54.214)">
+      <path id="Path_7023" data-name="Path 7023" d="M158.252,601.742V378.552l57.855-30.677,107.9,59.938L299.726,421.4l-83.62-45.068-32.848,17.087v166.29L426.275,427.745V456.2Z" transform="translate(-158.252 -347.875)" stroke="rgba(0,0,0,0)" stroke-width="1" fill="url(#linear-gradient)"/>
+    </g>
+  </g>
+</svg>

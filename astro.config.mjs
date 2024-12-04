@@ -1,27 +1,51 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import path from 'path';
+
+import tailwind from '@astrojs/tailwind';
 
 // https://astro.build/config
 export default defineConfig({
 	integrations: [
 		starlight({
-			title: 'My Docs',
+			title: 'Preimage',
 			social: {
-				github: 'https://github.com/withastro/starlight',
+				github: 'https://github.com/preimage-ai',
+			},
+			logo: {
+				src: './src/assets/logo_with_name.svg',
+				replacesTitle: true,
 			},
 			sidebar: [
 				{
 					label: 'Guides',
-					items: [
-						// Each item here is one entry in the navigation menu.
-						{ label: 'Example Guide', slug: 'guides/example' },
-					],
+					autogenerate: { directory: 'guides' },
 				},
 				{
-					label: 'Reference',
-					autogenerate: { directory: 'reference' },
+					label: 'GraphQL API Reference',
+					autogenerate: { directory: 'graphql-api-reference' },
+				},
+				{
+					label: 'Case Studies',
+					autogenerate: { directory: 'case-studies' },
+				},
+				{
+					label: 'Blog',
+					autogenerate: { directory: 'blog' },
+				},
+				{
+					label: 'Changelog',
+					autogenerate: { directory: 'changelog' },
 				},
 			],
+			customCss: [
+				'./src/styles/tailwind.css',
+				'./src/styles/index.css',
+				'@fontsource-variable/roboto-flex',
+			],
+		}),
+		tailwind({
+			applyBaseStyles: false,
 		}),
 	],
 });
