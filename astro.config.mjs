@@ -34,6 +34,7 @@ export default defineConfig({
 					{
 						label: 'Documentation',
 						link: '/guides/example',
+						icon: 'open-book',
 						items: [
 							{
 								label: 'Guides',
@@ -48,6 +49,7 @@ export default defineConfig({
 					{
 						label: 'Publicity',
 						link: '/case-studies/isprava/turing',
+						icon: 'seti:favicon',
 						items: [
 							{
 								label: 'Case Studies',
@@ -67,6 +69,7 @@ export default defineConfig({
 						label: 'For Preimage Staff',
 						badge: 'Dev',
 						link: '/for-staff/badges',
+						icon: 'seti:json',
 						items: [
 							{
 								label: 'For Site Admins',
