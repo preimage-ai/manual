@@ -1,0 +1,280 @@
+---
+title: Showcases
+---
+
+import { ShowcaseText, ShowcaseCTA, ShowcaseImage, ShowcaseProfile, ShowcaseQuote, ShowcaseTwitter, ShowcaseYouTube } from 'starlight-showcases'
+
+##### Showcases are just custom cards that direct you towards certain links. here are a few provided to us by the starlight-showcases plugin
+
+they are imported as such:
+```mdx
+---
+title: Showcases
+---
+
+import { ShowcaseText, ShowcaseCTA, ShowcaseImage, ShowcaseProfile, ShowcaseQuote, ShowcaseTwitter, ShowcaseYouTube } from 'starlight-showcases'
+```
+
+### Here's a basic text showcase cards
+
+```mdx
+<ShowcaseText entries={[
+    {
+        href: 'https://preimage.ai',
+        title: 'Preimage Landing Site',
+        description: 'Preimage Landing Site'
+    },
+    {
+        href: 'https://preimage.ai',
+        title: 'Preimage Landing Site',
+        description: 'Preimage Landing Site'
+    },
+    {
+        href: 'https://preimage.ai',
+        title: 'Preimage Landing Site',
+        description: 'Preimage Landing Site'
+    },
+    {
+        href: 'https://preimage.ai',
+        title: 'Preimage Landing Site',
+        description: 'Preimage Landing Site'
+    }
+]} />
+```
+
+<ShowcaseText entries={[
+    {
+        href: 'https://preimage.ai',
+        title: 'Preimage Landing Site',
+        description: 'Preimage Landing Site'
+    },
+    {
+        href: 'https://preimage.ai',
+        title: 'Preimage Landing Site',
+        description: 'Preimage Landing Site'
+    },
+    {
+        href: 'https://preimage.ai',
+        title: 'Preimage Landing Site',
+        description: 'Preimage Landing Site'
+    },
+    {
+        href: 'https://preimage.ai',
+        title: 'Preimage Landing Site',
+        description: 'Preimage Landing Site'
+    }
+]} />
+
+### CTA
+
+```mdx
+<ShowcaseCTA title='Have you noticed?'>
+You haven't been rickrolled yet. How strange?
+</ShowcaseCTA>
+```
+
+<ShowcaseCTA title='Have you noticed?'>
+You haven't been rickrolled yet. How strange?
+</ShowcaseCTA>
+
+### images
+
+```mdx
+<ShowcaseImage
+    entries={[
+        {
+            thumbnail: import('../../../../assets/sample-images/img1.jpeg'),
+            title: 'Image 1',
+            href: 'https://preimage.ai',
+        },
+        {
+            thumbnail: import('../../../../assets/sample-images/img2.jpg'),
+            title: 'Image 2',
+            href: 'https://preimage.ai',
+        },
+        {
+            thumbnail: import('../../../../assets/sample-images/img3.jpg'),
+            title: 'Image 3',
+            href: 'https://preimage.ai',
+        },
+        {
+            thumbnail: import('../../../../assets/sample-images/img4.jpg'),
+            title: 'Image 4',
+            href: 'https://preimage.ai',
+        },
+        {
+            thumbnail: import('../../../../assets/sample-images/img5.png'),
+            title: 'Image 5',
+            href: 'https://preimage.ai',
+        },
+        {
+            thumbnail: import('../../../../assets/sample-images/img6.jpg'),
+            title: 'Image 6',
+            href: 'https://preimage.ai',
+        },
+    ]}
+ />
+```
+
+<ShowcaseImage
+    entries={[
+        {
+            thumbnail: import('../../../../assets/sample-images/img1.jpeg'),
+            title: 'Image 1',
+            href: 'https://preimage.ai',
+        },
+        {
+            thumbnail: import('../../../../assets/sample-images/img2.jpg'),
+            title: 'Image 2',
+            href: 'https://preimage.ai',
+        },
+        {
+            thumbnail: import('../../../../assets/sample-images/img3.jpg'),
+            title: 'Image 3',
+            href: 'https://preimage.ai',
+        },
+        {
+            thumbnail: import('../../../../assets/sample-images/img4.jpg'),
+            title: 'Image 4',
+            href: 'https://preimage.ai',
+        },
+        {
+            thumbnail: import('../../../../assets/sample-images/img5.png'),
+            title: 'Image 5',
+            href: 'https://preimage.ai',
+        },
+        {
+            thumbnail: import('../../../../assets/sample-images/img6.jpg'),
+            title: 'Image 6',
+            href: 'https://preimage.ai',
+        },
+    ]}
+ />
+
+ ### YT Showcases
+
+```mdx
+<ShowcaseYouTube entries={[
+    {
+        title: 'Some Video',
+        href: 'https://www.youtube.com/watch?v=xtav_zZuppU'
+    },
+    {
+        title: 'Another Video',
+        href: 'https://www.youtube.com/watch?v=B7qRzcM_0DQ&t=238s'
+    },
+ ]} />
+```
+
+<ShowcaseYouTube entries={[
+    {
+        title: 'Some Video',
+        href: 'https://www.youtube.com/watch?v=xtav_zZuppU'
+    },
+    {
+        title: 'Another Video',
+        href: 'https://www.youtube.com/watch?v=B7qRzcM_0DQ&t=238s'
+    },
+ ]} />
+
+ ### Twitter
+
+ ```mdx
+ import { ShowcaseTwitter } from 'starlight-showcases'
+
+<ShowcaseTwitter
+  entries={[
+    'https://x.com/astrodotbuild/status/1791519480696168572',
+    'https://x.com/astrodotbuild/status/1726752143204393421',
+  ]}
+/>
+ ```
+
+<ShowcaseTwitter
+  entries={[
+    'https://x.com/astrodotbuild/status/1791519480696168572',
+    'https://x.com/astrodotbuild/status/1726752143204393421',
+  ]}
+/>
+
+### Quotes
+
+```mdx
+import { ShowcaseQuote } from 'starlight-showcases'
+
+<ShowcaseQuote
+  entries={[
+    {
+      quote: 'Starlight is amazing!',
+      author: 'HiDeoo',
+      href: 'https://github.com/HiDeoo',
+    },
+    {
+      quote:
+        'The best documentation tool!<br/><br/>Had a great experience using it for the first time.',
+      author: 'HiDeoo',
+      href: 'https://github.com/HiDeoo',
+    },
+  ]}
+/>
+```
+
+<ShowcaseQuote
+  entries={[
+    {
+      quote: 'Starlight is amazing!',
+      author: 'HiDeoo',
+      href: 'https://github.com/HiDeoo',
+    },
+    {
+      quote:
+        'The best documentation tool!<br/><br/>Had a great experience using it for the first time.',
+      author: 'HiDeoo',
+      href: 'https://github.com/HiDeoo',
+    },
+  ]}
+/>
+
+### Profiles
+
+```mdx
+import { ShowcaseProfile } from 'starlight-showcases'
+
+<ShowcaseProfile
+  entries={[
+    {
+      name: 'Houston',
+      picture: 'https://avatars.githubusercontent.com/u/108291165?v=4',
+      href: 'https://github.com/astrobot-houston',
+      description:
+        "beep boop. I'm a bot that helps out the Astro organization.",
+    },
+    {
+      name: 'preimage bot',
+      picture: import('../../../assets/logo.svg'),
+      href: 'https://preimage.ai',
+      description:
+        '🌟 Preimage AI',
+    },
+  ]}
+/>
+```
+
+<ShowcaseProfile
+  entries={[
+    {
+      name: 'Houston',
+      picture: 'https://avatars.githubusercontent.com/u/108291165?v=4',
+      href: 'https://github.com/astrobot-houston',
+      description:
+        "beep boop. I'm a bot that helps out the Astro organization.",
+    },
+    {
+      name: 'preimage bot',
+      picture: import('../../../../assets/logo.svg'),
+      href: 'https://preimage.ai',
+      description:
+        '🌟 Preimage AI',
+    },  
+  ]}
+/>
