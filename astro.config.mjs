@@ -3,6 +3,7 @@ import starlight from '@astrojs/starlight';
 import path from 'path';
 
 import tailwind from '@astrojs/tailwind';
+import starlightImageZoomPlugin from 'starlight-image-zoom';
 
 // https://astro.build/config
 export default defineConfig({
@@ -37,12 +38,17 @@ export default defineConfig({
 					label: 'Changelog',
 					autogenerate: { directory: 'changelog' },
 				},
+				{
+					label: 'For Site Admins',
+					autogenerate: { directory: 'about-this-site' }
+				}
 			],
 			customCss: [
 				'./src/styles/tailwind.css',
 				'./src/styles/index.css',
 				'@fontsource-variable/roboto-flex',
 			],
+			plugins: [starlightImageZoomPlugin()]
 		}),
 		tailwind({
 			applyBaseStyles: false,
