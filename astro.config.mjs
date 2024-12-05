@@ -4,6 +4,7 @@ import path from 'path';
 
 import tailwind from '@astrojs/tailwind';
 import starlightImageZoomPlugin from 'starlight-image-zoom';
+import starlightHeadingBadgesPlugin from 'starlight-heading-badges';
 
 // https://astro.build/config
 export default defineConfig({
@@ -48,7 +49,7 @@ export default defineConfig({
 				'./src/styles/index.css',
 				'@fontsource-variable/roboto-flex',
 			],
-			plugins: [starlightImageZoomPlugin()]
+			plugins: [starlightImageZoomPlugin(), starlightHeadingBadgesPlugin()]
 		}),
 		tailwind({
 			applyBaseStyles: false,
