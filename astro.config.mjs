@@ -43,7 +43,11 @@ export default defineConfig({
 							{
 								label: 'GraphQL API Reference',
 								autogenerate: { directory: 'graphql-api-reference' },
-							},			
+							},
+							{
+								label: 'Reference',
+								autogenerate: { directory: 'reference' },
+							}
 						]
 					},
 					{
