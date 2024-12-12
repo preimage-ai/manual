@@ -7,6 +7,7 @@ import starlightImageZoomPlugin from 'starlight-image-zoom';
 import starlightHeadingBadgesPlugin from 'starlight-heading-badges';
 import starlightSiteGraphPlugin from 'starlight-site-graph';
 import starlightSidebarTopicsPlugin from 'starlight-sidebar-topics';
+import starlightSidebarTopicsDropdownPlugin from 'starlight-sidebar-topics-dropdown';
 
 // https://astro.build/config
 export default defineConfig({
@@ -26,63 +27,48 @@ export default defineConfig({
 				'@fontsource-variable/roboto-flex',
 			],
 			plugins: [
-				starlightImageZoomPlugin(), 
-				starlightHeadingBadgesPlugin(), 
-				starlightSiteGraphPlugin(), 
-				starlightSidebarTopicsPlugin([
+				starlightImageZoomPlugin(),
+				starlightHeadingBadgesPlugin(),
+				starlightSiteGraphPlugin(),
+				// starlightSidebarTopicsDropdownPlugin(),
+				starlightSidebarTopicsDropdownPlugin([
 					// list all the topics here
 					{
-						label: 'Documentation',
-						link: '/guides/example',
+						label: 'FAQ',
+						link: '/faq',
 						icon: 'open-book',
 						items: [
 							{
-								label: 'Guides',
-								autogenerate: { directory: 'guides' },
+								label: 'FAQ',
+								autogenerate: { directory: 'faq' },
 							},
-							{
-								label: 'GraphQL API Reference',
-								autogenerate: { directory: 'graphql-api-reference' },
-							},
-							{
-								label: 'Reference',
-								autogenerate: { directory: 'reference' },
-							}
-						]
+						],
 					},
 					{
-						label: 'Publicity',
-						link: '/case-studies/isprava/turing',
-						icon: 'seti:favicon',
+						label: 'Changelog',
+						link: '/changelog',
+						icon: 'seti:plan',
 						items: [
-							{
-								label: 'Case Studies',
-								autogenerate: { directory: 'case-studies' },
-							},
-							{
-								label: 'Blog',
-								autogenerate: { directory: 'blog' },
-							},
 							{
 								label: 'Changelog',
 								autogenerate: { directory: 'changelog' },
-							},			
-						]
+							},
+						],
 					},
 					{
-						label: 'For Preimage Staff',
+						label: 'Public API',
 						badge: 'Dev',
-						link: '/for-staff/badges',
-						icon: 'seti:json',
+						link: '/public-api',
+						icon: 'forward-slash',
 						items: [
 							{
-								label: 'For Site Admins',
-								autogenerate: { directory: 'for-staff' }
-							}			
-						]
-					}
-				])
-			]
+								label: 'Public API',
+								autogenerate: { directory: 'public-api' },
+							},
+						],
+					},
+				]),
+			],
 		}),
 		tailwind({
 			applyBaseStyles: false,
