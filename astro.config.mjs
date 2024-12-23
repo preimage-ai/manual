@@ -56,7 +56,7 @@ export default defineConfig({
           },
           {
             label: "Public API",
-            badge: "Dev",
+            badge: "WIP",
             link: "/public-api",
             icon: "forward-slash",
             items: [
