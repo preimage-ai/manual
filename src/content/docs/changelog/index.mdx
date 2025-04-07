@@ -1,11 +1,65 @@
 ---
 title: 'Monthly Updates for Preimage App'
 ---
+### April 2025
+- Unified fullscreen toggles for point cloud and virtual tour viewers.
+- Floor-level calibration with Z-lock support (no translation along Z).
+- Splash screen toggle shown only once per session.
+- Viewer polish: toolbar alignment, loading/error handling, and icons.
+- Virtual Tour UI: reference measurements added, floor assignment on scan creation.
+- Viewer wrapper cleanup for faster loading and consistent styling.
+- Scan reports: request modal, badge updates, responsive UI, open in new tab.
+- Fixes to signed URLs, floor calibration endpoints, and base floor logic.
+
+---
+
+### March 2025
+- Interactive minimap in Potree with scan thumbnails and path overlays.
+- UI updates: next/prev scan navigation, unified viewer toolbar, dark mode tweaks.
+- Added manual virtual tour toggle in metadata.
+- Floor CRUD system launched: add, delete, align, and associate floors with scans.
+- GSAM integration for auto-segmentation and annotation mask previews.
+- Point cloud to BIM improvements: IFC slab/storey structure, reduced overlaps.
+- Z-up transformation and vertical stacking logic implemented.
+- Faster report generation and export pipeline for VTour + PCLD.
+
+---
+
+### February 2025
+- Support for view-only “Silent Reader Workspace” to demo projects.
+- Added thumbnail coordinates and physical dimensions to floor transforms.
+- Enhancements to IFC extrusion logic for slabs, openings, and storeys.
+- Public workspace links with read access.
+- 360° image batching via paginated S3 listing.
+- Added support for MonoDepth & MonoNormals output types.
+- Parallelized anonymization & masking using Mask2Former.
+- Refactored IFC generation to support cleaner 2D/3D BIM exports.
+
+---
+
+### January 2025
+- Potree + Unity viewers get synchronized minimap thumbnails.
+- Annotation Notes UI for leaving text comments directly on panos.
+- Drag handles for better UI control in dual pane views.
+- Public viewer mode upgraded for better accessibility and sharing.
+- Filtering logic for annotations using IOU + cluster-based refinement.
+- Fail-safe logic added to processing pipeline for edge cases.
+- Extrusions and bounding box updates added for walls and columns in IFC.
+
+---
+
 ### December 2024
 - Added an endpoint for custom inputs and outputs, enabling more project flexibility and custom workflows.
 - Enhanced workspace management by introducing functionality to move projects across workspaces seamlessly.
 - Fixed bugs related to unique constraints and cleaned logs for better backend stability.
 - Improved project metadata management, allowing smoother upload of floorplans with signed URLs.
+- Signed URL-based floorplan upload added to project setup.
+- “No tour” option introduced for point cloud only projects.
+- Focused pano comparison UI for virtual tours.
+- Door/window clipping and wall extrusion logic for smarter IFCs.
+- Aspect ratio buttons in viewer updated for easier dual-view scaling.
+
+---
 
 ### November 2024
 - Introduced versioning for virtual tour annotations and comments, making tracking changes easier for users.
@@ -13,11 +67,15 @@ title: 'Monthly Updates for Preimage App'
 - Improved comment and annotation display functionality within virtual tours for a smoother user experience.
 - Exposed a new endpoint for scan environments in JSON, adding more configurability to scans.
 
+---
+
 ### October 2024
 - Added support for IFC format in point clouds, streamlining BIM integration and data exchange.
 - Updated onboarding workflows to include global transformations, improving project georeferencing capabilities.
 - Improved point cloud tools with features like cross-section analysis and volume measurements.
 - Fixed S3 permissions and integrated better handling for drone mapping outputs.
+
+---
 
 ### September 2024
 - Enabled global transformation matrices for scans, ensuring better alignment and georeferencing across projects.
@@ -25,11 +83,15 @@ title: 'Monthly Updates for Preimage App'
 - Extended processing time for drone mapping and virtual tours to accommodate larger datasets and complex operations.
 - Added dense cloud outputs as part of downloadable point cloud files, improving data accessibility.
 
+---
+
 ### August 2024
 - Added robust support for drone and cloud outputs as part of project processing workflows.
 - Introduced a scan comparison tool to help detect and highlight deviations between scans.
 - Improved backend efficiency for large-scale point cloud processing, reducing downtime and errors.
 - Enhanced virtual tour outputs with support for integrating 360-degree image data into point clouds.
+
+---
 
 ### July 2024
 - Enabled fetching of 360-degree images from virtual tours for point cloud generation.
@@ -37,27 +99,39 @@ title: 'Monthly Updates for Preimage App'
 - Launched support for multiple point cloud input formats, improving data integration and usability.
 - Enhanced metadata handling for both 3D outputs and input sources within projects.
 
+---
+
 ### June 2024
 - Launched support for multiple video inputs in scans, allowing users to upload and process comprehensive datasets.
 - Improved drone mapping workflows, enabling better handling of large-scale geospatial data.
 - Enhanced point cloud processing with new output features for visualization and analysis.
+
+---
 
 ### May 2024
 - Completed a large-scale database schema migration to support advanced user-facing features.
 - Added user tagging and interactive hotspots within virtual tours to improve collaboration.
 - Enhanced handling of manual output processing workflows for more control over 3D data.
 
+---
+
 ### April 2024
 - Improved annotation tools in virtual tours and added thumbnail management features.
 - Enhanced drone mapping metadata handling, ensuring smoother integration with external systems like S3.
 - Optimized backend workflows for faster processing of virtual tour and point cloud outputs.
+
+---
 
 ### March 2024
 - Released initial functionality for creating projects from video inputs, expanding user capabilities.
 - Enhanced error handling in virtual tour processing workflows for improved reliability.
 - Added better support for geospatial data in drone mapping workflows.
 
+---
+
 ### February 2024
 - Migrated scan processing workflows to a new architecture, significantly improving performance and scalability.
 - Enhanced project metadata management for greater compatibility with future features.
 - Introduced new tools for managing point cloud and virtual tour outputs within the platform.
+
+---
