@@ -1,5 +1,204 @@
 ---
-title: Public API
+title: 'Preimage GraphQL API Documentation'
 ---
 
-Coming soon!
+## 🧭 Introduction
+
+Preimage’s GraphQL API allows developers to programmatically access and manipulate digital twin projects, including scans, inputs, outputs, annotations, and 3D models.
+
+It is used for:
+- Retrieving and managing building/project data
+- Automating post-processing of scans
+- Fetching measurements, virtual tours, and 3D output
+- Enabling collaboration via annotations and metadata
+
+---
+
+## 🔐 Authentication & Setup
+
+Use an API token in the HTTP headers for authentication.
+
+```
+POST /graphql
+Authorization: Bearer <YOUR_TOKEN>
+Content-Type: application/json
+```
+
+---
+
+## 📦 Data Model Overview
+
+```
+Project
+ ├── Scan
+ │    ├── Input (raw files, videos, images)
+ │    └── Output (processed data, point clouds, tours)
+ ├── Annotations
+ └── Files
+```
+
+---
+
+## 🔍 Usage Scenarios
+
+### 1. Get All Projects with Basic Metadata
+
+```graphql
+query {
+  projects {
+    id
+    name
+    createdAt
+  }
+}
+```
+
+---
+
+### 2. Fetch All Scans for a Project
+
+```graphql
+query {
+  project(id: "project123") {
+    scans {
+      id
+      createdAt
+      metadata
+    }
+  }
+}
+```
+
+---
+
+### 3. Retrieve Inputs Associated with a Scan
+
+```graphql
+query {
+  scan(id: "scan123") {
+    inputs {
+      id
+      type
+      sqKms
+      annotations {
+        name
+        description
+      }
+      files {
+        name
+        s3Path
+      }
+    }
+  }
+}
+```
+
+---
+
+### 4. Check Output Status & Retrieve Data
+
+```graphql
+query {
+  scan(id: "scan123") {
+    outputs {
+      id
+      type
+      processingStartTime
+      processingEndTime
+      s3Path
+      warnings
+      errors
+    }
+  }
+}
+```
+
+---
+
+### 5. Fetch Hotspots in a Virtual Tour
+
+```graphql
+query {
+  output(id: "output123") {
+    virtualTour {
+      hotspots {
+        position
+        rotation
+        metadata
+      }
+    }
+  }
+}
+```
+
+---
+
+### 6. Add a New Annotation (Mutation)
+
+```graphql
+mutation {
+  createAnnotation(input: {
+    name: "Window Mark",
+    description: "Glass window on west wall",
+    type: NOTE,
+    is2D: true,
+    color: "#FF0000",
+    tags: ["glass", "west"]
+  }) {
+    id
+    name
+  }
+}
+```
+
+---
+
+### 7. Filter Inputs by Type
+
+```graphql
+query {
+  inputs(where: { type: VIDEO }) {
+    id
+    sqKms
+    metadata
+  }
+}
+```
+
+---
+
+### 8. Fetch All Files Sorted by Size
+
+```graphql
+query {
+  files(orderBy: { size: desc }) {
+    name
+    size
+    s3Path
+  }
+}
+```
+
+---
+
+## 🧪 Output Field Reference
+
+| Field | Description |
+|-------|-------------|
+| `id` | Unique identifier |
+| `type` | Enum: MESH, POINT_CLOUD, TOUR, etc. |
+| `processingStartTime` | When processing began |
+| `processingEndTime` | When processing finished |
+| `s3Path` | Location of the output |
+| `virtualTour` | Linked virtual tour, if applicable |
+
+---
+
+## 🧠 Best Practices
+
+- Use nested queries to reduce number of requests.
+- Always filter by `id`, `type`, or `tags` to reduce response size.
+- Use `metadata` field (type `Json`) for storing additional properties.
+- Paginate results when querying large datasets.
+
+---
