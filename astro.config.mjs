@@ -44,6 +44,17 @@ export default defineConfig({
             ],
           },
           {
+            label: "Help Center",
+            link: "/help_center",
+            icon: "open-book",
+            items: [
+              {
+                label: "Help Center",
+                autogenerate: { directory: "help_center" },
+              },
+            ],
+          },
+          {
             label: "Changelog",
             link: "/changelog",
             icon: "seti:plan",
@@ -56,7 +67,6 @@ export default defineConfig({
           },
           {
             label: "Public API",
-            badge: "WIP",
             link: "/public-api",
             icon: "forward-slash",
             items: [
