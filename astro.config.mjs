@@ -45,12 +45,12 @@ export default defineConfig({
           },
           {
             label: "Help Center",
-            link: "/help_center",
+            link: "/help-center",
             icon: "open-book",
             items: [
               {
                 label: "Help Center",
-                autogenerate: { directory: "help_center" },
+                autogenerate: { directory: "help-center" },
               },
             ],
           },
