@@ -1,7 +1,52 @@
 ---
 title: 'Monthly Updates for Preimage App'
+
+### August 2025
+- Gaussian Splatting improvements: pano-to-pano region stitching and temporal smoothing tested in-house.
+- Major upgrades to `floorplan_region_picker.py`: now supports interactive labeling, overlap filtering, and label refinement heuristics.
+- Embedded polygon-label extraction pipeline using OpenCV and morphological filtering to map semantic zones in floorplans.
+- Analytics pipeline extended to allow per-room captioning using region masks and VLM agent output.
+- Dynamic spatial JSON structure finalized (`visual_progress_dict`) to store region-wise construction progress and labels.
+- Created robust system to detect room polygons from noisy or broken plan images by morphological dilation/erosion + thresholds.
+- Matched polygonal regions to scan metadata, enabling zone-wise timeline comparisons across walkthroughs.
+- Added new conversion tools from label masks to JSON polygons for AI-generated floorplans.
+
 ---
+
+### July 2025
+- Added support for spatial analytics per floorplan region; intermediate format uses labeled binary masks and captioned zones.
+- VLM-based room labeling system improved with zero-shot captioning using furniture and relative camera locations.
+- Refined room segmentation consistency by resolving edge collisions, door gaps, and cross-floor misalignment.
+- Converted labeled rooms into a structured JSON (`progress_2stage.pkl`) for analytics dashboards.
+- Debugged and stabilized the camera-floorplan projection pipeline, improving visualization accuracy in the dashboard.
+- Developed post-processing heuristics for assigning `wall`, `door`, `window` tags from predicted segmentations.
+
+---
+
+### June 2025
+- Implemented internal logic for Autodesk Construction Cloud authentication and project linking (OAuth + redirect URIs).
+- Improved semantic segmentation pipeline for detecting MEP (cable trays, ducts, piping) from 360° imagery.
+- Updated segmentation taxonomy and class groupings to reflect building system categories (architectural vs MEP).
+- Created CLI flags and GUI options for polygon overlay and segmentation display in the dashboard viewer.
+- Enhanced pano viewer to allow toggling between segmentation layers and raw imagery.
+
+---
+
+### May 2025
+- Refactored region mask generation to support multiple resolutions and margin paddings for better analytics visualization.
+- Added support for nested regions (e.g. bathroom inside master bedroom) in the spatial layout JSON format.
+- Set up region-wise report generation logic that aggregates progress per polygon across scan dates.
+- Improved preprocessing and camera pose filtering to maintain only usable images within defined floorplan bounds.
+- Early testing of caption validation using GPT to refine noisy or nonsensical VLM outputs.
+- Added alignment fallback when GPS is weak or scan lacks enough overlap with reference floorplan.
+
+---
+
 ### April 2025
+- Created standalone scripts to run VLM captioning and segmentation post-processing outside pipeline.
+- Integrated pretrained segmentation models (360-aware) for better delineation of walls, slabs, beams, and openings.
+- Set up base infrastructure for progress analytics v2, separating structural and fit-out stage progression.
+- Extensive floorplan alignment testing, supporting JPEG and PNG inputs with optional metadata.
 - Unified fullscreen toggles for point cloud and virtual tour viewers.
 - Floor-level calibration with Z-lock support (no translation along Z).
 - Splash screen toggle shown only once per session.
