@@ -4,51 +4,73 @@ title: 'Preimage GraphQL API Documentation'
 
 ## 🧭 Introduction
 
-Preimage’s GraphQL API allows developers to programmatically access and manipulate digital twin projects, including scans, inputs, outputs, annotations, and 3D models.
+Preimage’s GraphQL API allows developers to programmatically access digital twin data, including projects, scans, inputs, outputs, annotations, virtual tours, and 3D model files.
 
 It is used for:
-- Retrieving and managing building/project data
-- Automating post-processing of scans
-- Fetching measurements, virtual tours, and 3D output
-- Enabling collaboration via annotations and metadata
+- Retrieving project, scan, and workspace data
+- Monitoring the processing status of scan outputs
+- Fetching measurements, virtual tours, and 3D output locations
+- Reading annotations and metadata
 
 ---
 
 ## 🔐 Authentication & Setup
 
-Use an API token in the HTTP headers for authentication.
+The API is a single GraphQL endpoint. Authenticate every request with a workspace **API key** sent in the `x-api-key` header. Each API key is tied to a single workspace, and all queries are automatically scoped to that workspace.
 
 ```
-POST /graphql
-Authorization: Bearer <YOUR_TOKEN>
+POST https://api.preimage.ai/public/v1/graphql
+x-api-key: <YOUR_API_KEY>
 Content-Type: application/json
 ```
+
+You can also explore the API interactively in Apollo Studio by visiting the endpoint in a browser. You will be redirected to a sign-in page (`/public/v1/graphql/auth`) where you can enter your API key.
+
+:::note
+Requests are rate limited to **100 requests per 5 minutes** per IP address.
+:::
 
 ---
 
 ## 📦 Data Model Overview
 
 ```
-Project
- ├── Scan
- │    ├── Input (raw files, videos, images)
- │    └── Output (processed data, point clouds, tours)
- ├── Annotations
- └── Files
+Workspace
+ └── Project
+      └── Scan
+           ├── Input (raw files: images, videos, point clouds) → Files, Annotations
+           └── Output (processed data) → OutputParts, VirtualTour → HotSpots
 ```
+
+The root `Query` exposes four entry points:
+
+| Field | Description |
+|-------|-------------|
+| `workspace` | The workspace tied to your API key (contains its projects). |
+| `project(id)` | A single project by ID. |
+| `scan(id)` | A single scan by ID. |
+| `file(id)` | A single file by ID. |
+
+There is no root `projects`, `inputs`, `outputs`, or `files` list query — those are always reached by nesting through `workspace`, `project`, or `scan`.
 
 ---
 
 ## 🔍 Usage Scenarios
 
-### 1. Get All Projects with Basic Metadata
+### 1. Get All Projects in Your Workspace
+
+Projects are accessed through the `workspace` root field (there is no top-level `projects` query).
 
 ```graphql
 query {
-  projects {
-    id
+  workspace {
     name
-    createdAt
+    slug
+    projects {
+      id
+      name
+      createdAt
+    }
   }
 }
 ```
@@ -60,10 +82,12 @@ query {
 ```graphql
 query {
   project(id: "project123") {
+    name
     scans {
       id
+      description
       createdAt
-      metadata
+      updatedAt
     }
   }
 }
@@ -80,6 +104,7 @@ query {
       id
       type
       sqKms
+      metadata
       annotations {
         name
         description
@@ -117,14 +142,21 @@ query {
 
 ### 5. Fetch Hotspots in a Virtual Tour
 
+Virtual tours belong to an output, so query them by walking from a scan to its outputs.
+
 ```graphql
 query {
-  output(id: "output123") {
-    virtualTour {
-      hotspots {
-        position
-        rotation
-        metadata
+  scan(id: "scan123") {
+    outputs {
+      id
+      type
+      virtualTour {
+        isScaled
+        hotspots {
+          position
+          rotation
+          metadata
+        }
       }
     }
   }
@@ -133,45 +165,50 @@ query {
 
 ---
 
-### 6. Add a New Annotation (Mutation)
+### 6. Update Your Workspace (Mutation)
+
+The only mutation currently exposed by the public API updates the workspace description.
 
 ```graphql
 mutation {
-  createAnnotation(input: {
-    name: "Window Mark",
-    description: "Glass window on west wall",
-    type: NOTE,
-    is2D: true,
-    color: "#FF0000",
-    tags: ["glass", "west"]
-  }) {
-    id
-    name
+  workspace {
+    updateWorkspace(description: "Updated workspace description") {
+      id
+      name
+      description
+    }
   }
 }
 ```
 
 ---
 
-### 7. Filter Inputs by Type
+### 7. Look Up a Single Input on a Scan
+
+Inputs can be filtered to a single record by ID via the `input(id)` field on a scan (there is no root `inputs` query).
 
 ```graphql
 query {
-  inputs(where: { type: VIDEO }) {
-    id
-    sqKms
-    metadata
+  scan(id: "scan123") {
+    input(id: "input123") {
+      id
+      type
+      sqKms
+      metadata
+    }
   }
 }
 ```
 
 ---
 
-### 8. Fetch All Files Sorted by Size
+### 8. Fetch a File by ID
+
+Files are retrieved by ID, either from the root `file` query or nested under an input (there is no root `files` list query).
 
 ```graphql
 query {
-  files(orderBy: { size: desc }) {
+  file(id: "file123") {
     name
     size
     s3Path
@@ -186,19 +223,27 @@ query {
 | Field | Description |
 |-------|-------------|
 | `id` | Unique identifier |
-| `type` | Enum: MESH, POINT_CLOUD, TOUR, etc. |
+| `type` | `OutputType` enum (see below) |
+| `creditsUsed` | Credits consumed to generate this output |
 | `processingStartTime` | When processing began |
 | `processingEndTime` | When processing finished |
 | `s3Path` | Location of the output |
+| `warnings` / `errors` | Processing messages |
 | `virtualTour` | Linked virtual tour, if applicable |
+| `outputParts` | Individual parts that make up the output |
+| `metadata` | Additional properties (type `Json`) |
+
+### Enum values
+
+- **`OutputType`**: `BINSEG`, `CAD`, `CUSTOM`, `DEM`, `DTM`, `FULLSEG`, `GAUSSIANSPLATS`, `HIGHACCURACYPOINTCLOUD`, `ORTHO`, `POINTCLOUD`, `SCHEMATICFLOORPLAN`, `SEGMENTATIONQUANTITIES`, `SPARSECLOUD`, `TEXTURE`, `VIRTUALTOUR`
+- **`InputType`**: `CUSTOM`, `IMAGES`, `POINTCLOUD`, `VIDEO`
+- **`AnnotationType`**: `CIRCLE`, `LINE`, `POINT`, `POLYGON`
 
 ---
 
 ## 🧠 Best Practices
 
-- Use nested queries to reduce number of requests.
-- Always filter by `id`, `type`, or `tags` to reduce response size.
-- Use `metadata` field (type `Json`) for storing additional properties.
-- Paginate results when querying large datasets.
-
----
+- Use nested queries (workspace → project → scan → outputs) to reduce the number of requests.
+- Always fetch by `id` where possible to reduce response size.
+- Use the `metadata` field (type `Json`) to read additional properties stored on records.
+- Stay within the rate limit of 100 requests per 5 minutes.

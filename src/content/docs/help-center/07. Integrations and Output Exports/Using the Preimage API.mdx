@@ -4,15 +4,16 @@ sidebar:
     order: 4
 ---
 
-Preimage offers a powerful API for developers, integrators, and enterprise users to programmatically manage projects, upload media, trigger processing workflows, and fetch results such as point clouds, CAD drawings, and BIM outputs.
+Preimage offers a GraphQL API for developers, integrators, and enterprise users to programmatically access project data and fetch results such as point clouds, virtual tours, CAD drawings, and BIM outputs.
 
 The API supports common use cases like:
 
-- Uploading scans (videos, images, point clouds)
-- Checking processing status
-- Triggering segmentation or vectorization pipelines
-- Downloading processed outputs
-- Managing projects, users, and scans asynchronously
+- Listing projects and scans in your workspace
+- Checking the processing status of scan outputs
+- Fetching output locations (point clouds, virtual tours, 3D models)
+- Reading inputs, files, annotations, and metadata
+
+Authentication uses a workspace API key sent in the `x-api-key` header. See the full reference for the endpoint, schema, and example queries.
 
 <br/>
 
@@ -20,4 +21,4 @@ The API supports common use cases like:
 
 You can access the full Preimage API documentation, including authentication, endpoints, request/response examples, and usage instructions, at the link below:
 
- [Preimage Public API Docs](https://app.preimage.ai/docs/public-api?undefined)
+ [Preimage Public API Docs](/public-api/)
