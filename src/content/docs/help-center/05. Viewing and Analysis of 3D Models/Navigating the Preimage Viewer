@@ -1,0 +1,73 @@
+---
+title: Navigating the Preimage Viewer
+sidebar:
+  order: 1
+---
+
+The Preimage Viewer lets you view your scans and work with the data captured at your site. This guide introduces the Viewer interface and the controls for navigating your model.
+
+## Understanding the Viewer Interface
+
+image
+
+The Viewer has a main viewing area where your scan is displayed, along with a toolbar for accessing different features.
+
+You can also use the **Minimap** to navigate your site and the **Info Panel** to access information related to selected tools.
+
+
+### Layers
+
+Use **Layers** to control which outputs are visible and adjust how your site data is displayed.
+
+image
+
+### Date
+
+Use **Date** to select scans captured on different dates. You can switch between available scans to view your site at different stages.
+
+image
+
+### Minimap
+
+The **Minimap** provides a 2D view of your site, helping you understand your current location and navigate between different areas.
+
+You can choose what appears in the Minimap through the **Layers** panel.
+
+image
+
+### Tools
+
+Use **Tools** to access measurements, annotations, cross-sections, and other available tools.
+
+image
+
+### Info Panel
+
+The **Info Panel** opens when you select a tool. It displays the relevant information, settings, and controls for that tool.
+
+image
+
+### Views
+
+Use **Views** to switch between different viewing modes or open multiple views at the same time.
+
+image
+
+---
+
+## Controls for Navigating Your Model
+
+You can navigate your model using your mouse, keyboard, or touch controls, depending on your device.
+
+| Function | Desktop Controls | Mobile Controls |
+| --- | --- | --- |
+| **Orbit** | Hold right-click + drag | Tap + drag |
+| **Pan** | Hold right-click + drag | Two-finger drag |
+| **Zoom** | Scroll or right-click + drag | Pinch to zoom |
+| **Select** | Right-click + drag | Tap to select |
+| **Move** | `WASD` keys or arrow keys | Tap on hotspot or swipe to move |
+
+When viewing a Virtual Tour, you can also click on hotspots to move between captured locations.
+
+image 
+
