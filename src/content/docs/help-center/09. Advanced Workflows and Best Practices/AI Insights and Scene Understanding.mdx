@@ -4,63 +4,56 @@ sidebar:
     order: 3
 ---
 
-Preimage’s AI engine doesn’t just reconstruct your site—it interprets it. With every 360° walkthrough or drone scan, our system classifies key elements of the built environment and gives you tools to filter and extract insights directly from the point cloud.
+Preimage uses AI to identify and classify different elements within your Point Cloud, such as walls, floors, ceilings, columns, and other objects.
 
-## AI Insights & Scene Understanding  
+You can view these classifications using different colors and filter specific elements to inspect them separately.
 
-Watch the video tutorial below, or follow the step-by-step guide.  
+## Accessing Segmentation
 
-**Preimage AI Insights Tutorial**  
-<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%;">
-  <iframe
-    src="https://www.youtube.com/embed/vvb95ASU5w4?si=PgSHft1Oa4R6XAx_"
-    title="Preimage AI Insights Tutorial"
-    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
-    frameborder="0"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    allowfullscreen
-  ></iframe>
-</div>
+To view segmentation in your Point Cloud:
 
----
+1. Open the **Layers** panel.
+2. Under **3D Outputs**, enable **Point Cloud**.
+3. Click the **Segmentation** icon next to the Point Cloud layer.
+4. The **Segmentation** panel opens on the right side of the Viewer.
 
-## What You Can Do  
+{/* Add screenshot: Segmentation icon beside Point Cloud in the Layers panel */}
 
-### 1. Classify and Segment Your Point Cloud Automatically  
-Our AI detects and labels surfaces like *walls, floors, ceilings, beams, furniture, equipment,* and more.  
+## Viewing Segmented Elements
 
----
+The Segmentation panel provides two viewing options:
 
-### 2. Interact with Intelligent Filters  
-Instantly isolate specific categories in the point cloud using our Segmentation Filter.  
+* **Real Colors:** Displays the Point Cloud in its original colors.
+* **Class Colors:** Displays the Point Cloud using different colors for each classified element.
 
----
+Select **Class Colors** to view the segmented Point Cloud.
 
-### 3. Generate Usable Geometry  
-Export segmentation outputs for use in CAD/BIM software.  
+Each class is assigned a color, making it easier to distinguish between different elements in the model.
 
----
+{/* Add screenshot: Point Cloud displayed in Class Colors with the Segmentation panel open */}
 
-### 4. Export Segmentation Reports  
-Download structured reports with class-wise summaries, floor-by-floor snapshots, and annotated visuals for documentation and review.  
+## Filtering Segmentation Classes
 
----
+The **Segmentation Classes** section lists the identified elements in your Point Cloud, along with their assigned colors and percentages.
 
-## How to View and Filter by Segmented Objects  
+You can choose which classes to display using the checkboxes beside them.
 
-1. **Click on your project** and open **Point Cloud**.  
-2. In the **left menu**, select **Scene**.  
-   ![Scene Menu](../../../../assets/hc-images/segmentation1.png)  
+To filter elements:
 
-3. Click on the **Point Cloud** tab.  
-4. In the **Attributes** section, choose **“Classification”**.  
-   ![Classification Attribute](../../../../assets/hc-images/segmentation2.png)  
+1. Select **Class Colors**.
+2. Uncheck the classes you want to hide.
+3. Keep the classes you want to inspect selected.
 
-5. Use the **Filters** dropdown.  
-   ![Filter Options](../../../../assets/hc-images/segmentation3.png)  
+For example, you can display only walls and columns while hiding the remaining elements.
 
-6. Select the categories you'd like to view: *Walls, Floors, MEP, Furniture, etc.*  
+Click **See more** to view the complete list of available classes.
 
-💡 **Quick Tip:** You can also view segmentation instantly by opening the **Point Cloud** and clicking **“Toggle Point Cloud Colours”** from the left-hand menu. This quickly applies the segmentation color overlay without going through the full scene settings.  
+You can also use the checkbox beside **Segmentation Classes** to show or hide all classes together.
 
-![Segmentation Toggle](../../../../assets/hc-images/segicon.png)  
+{/* Add screenshot: Segmentation panel with selected classes visible */}
+
+## Switching Between Real Colors and Class Colors
+
+You can switch between **Real Colors** and **Class Colors** at any time from the Segmentation panel.
+
+Use Real Colors to view the original appearance of your scan, or Class Colors to distinguish and filter the classified elements.
