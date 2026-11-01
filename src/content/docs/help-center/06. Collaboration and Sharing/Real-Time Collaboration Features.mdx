@@ -4,60 +4,86 @@ sidebar:
     order: 1
 ---
 
-Preimage’s annotation system is designed for fast, spatially precise collaboration within your 3D models. Whether you're reviewing a scan or coordinating with stakeholders, real-time annotations keep everyone aligned.
+Annotations allow you to add notes, report issues, and assign tasks to specific locations within your scan. Each annotation is linked to a location in the Viewer, making it easier to review and manage site observations.
 
-## Collaborating with Annotations  
+## Creating an Annotation
 
-Watch the video tutorial below, or follow the step-by-step guide.  
+Click the **Annotation** icon in the bottom toolbar and select the location in your scan where you want to add a note.
 
-**Preimage Annotations Tutorial**  
-<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%;">
-  <iframe
-    src="https://www.youtube.com/embed/IsW6GX7hAhY?si=VlLfVTpjnnEIO6C"
-    title="Preimage Annotations Tutorial"
-    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
-    frameborder="0"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    allowfullscreen
-  ></iframe>
-</div>
+The **Info Panel** opens on the right, showing a snapshot of the selected location and options for adding annotation details.
 
----
+{/* Add screenshot: Add Annotation panel open in the Viewer */}
 
-## Step-by-step Guide  
+You can add the following information:
 
-### Add Annotations Anywhere in 3D  
-Click anywhere within the virtual tour or point cloud to drop a comment.  
-Annotations are anchored in 3D space, allowing teams to:  
+* **Description:** Add details about the observation or issue.
+* **Watchers:** Add team members who need to follow updates to the annotation.
+* **Tags:** Categorize annotations using relevant tags.
+* **Assign To:** Assign the annotation to one or more team members.
+* **Status:** Set the current status of the annotation.
+* **Attachments:** Add supporting documents, images, or other files.
 
-![Add Annotation](../../../../assets/hc-images/addcomment.png)
+Once you've added the required information, save the annotation.
 
-- Flag issues at exact locations  
-- Leave design notes for collaborators  
-- Document site observations with spatial context  
+## Viewing and Managing Annotations
 
-Each annotation is timestamped and includes the author's name, so your project history stays transparent and traceable.  
+You can select an existing annotation to open its details in the **Info Panel**.
 
----
+The panel displays the annotation's information, attachments, and the location associated with it.
 
-### Tag Users  
-Make your annotations more actionable by tagging teammates.  
+You can update the description, change the status, manage assignees and watchers, or add attachments.
 
-- **@People** – Assign or notify collaborators directly.  
+Annotations can also be deleted when they are no longer needed.
 
-![Tag Users](../../../../assets/hc-images/tagpeople.png)
+{/* Add screenshot: Existing annotation with details in the Info Panel */}
 
-Tagging ensures that comments reach the right people fast.  
+### Showing or Hiding Annotations
+
+Annotations are listed under **Annotations** in the Layers panel.
+
+You can show or hide individual annotations using the checkboxes beside them. You can also hide all annotations using the visibility control in the section header.
+
+Hiding annotations does not delete them.
+
+{/* Add screenshot: Annotations section in the Layers panel */}
 
 ---
 
-### Attach Photos for Clarity  
-Add image attachments to your annotations to provide more context.  
+## Managing Annotations from the Annotations Notes Page
 
-![Attach Photos](../../../../assets/hc-images/addpic.png)
+The **Annotations Notes** page provides a list of annotations, allowing you to review and manage them without opening each location in the Viewer.
 
-- Include site photos or sketches  
-- Compare before/after conditions  
-- Share reference images from other platforms  
+The table displays information such as annotation descriptions, status, assignees, due dates, and other relevant details.
 
-Photos enrich discussions and reduce confusion during remote reviews.  
+{/* Add screenshot: Annotations Notes page showing the annotation table */}
+
+### Searching and Filtering Annotations
+
+You can search for specific annotations using the search bar or apply filters to narrow down the list.
+
+Available filters include:
+
+* For Me
+* Creator
+* Sheets
+* Zones
+* Tags
+* Status
+* Assignee
+* Date Created
+
+You can combine filters to find annotations that match your requirements or use **Clear All** to remove the applied filters.
+
+### Reviewing Annotation Details
+
+Select an annotation from the table to open its details in the **Info Panel**.
+
+From here, you can review its information, update the annotation, manage assignments, and view attached files.
+
+{/* Add screenshot: Selected annotation from the table with Info Panel open */}
+
+### Exporting Annotations
+
+You can also export annotation information using the **Export Annotation** option on the Annotations Notes page.
+
+{/* Add screenshot: Export Annotation button */}
