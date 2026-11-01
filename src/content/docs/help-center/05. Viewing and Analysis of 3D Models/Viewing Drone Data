@@ -1,0 +1,83 @@
+---
+
+title: Working with Drone Data
+sidebar:
+order: 4
+--------
+
+The Preimage Viewer allows you to view drone photographs and processed 2D and 3D outputs of your site.
+
+You can access these through the **Layers** panel and switch between the available outputs.
+
+## Viewing 3D Outputs
+
+Drone data can be processed into 3D models that allow you to inspect your site's geometry from different angles.
+
+### Point Cloud
+
+A **Point Cloud** represents your site as a collection of 3D points, showing the shape and structure of the captured environment.
+
+To view the Point Cloud:
+
+1. Open the **Layers** panel.
+2. Under **3D Outputs**, select **Point Cloud**.
+3. The Point Cloud will appear in the Viewer.
+
+You can rotate, pan, and zoom to inspect different parts of the model.
+
+{/* Add screenshot: Drone Point Cloud displayed in the Viewer */}
+
+---
+
+## Viewing 2D Outputs
+
+Drone surveys also generate 2D mapping outputs, which can be viewed through the **Minimap**.
+
+Depending on the data available for your scan, these may include:
+
+* **Orthomosaic:** A high-resolution aerial image created by combining multiple drone photographs into a single map.
+* **Digital Surface Model (DSM):** Shows surface elevations, including buildings, vegetation, and other objects.
+* **Digital Terrain Model (DTM):** Shows the elevation of the ground surface without buildings or vegetation.
+* **Digital Elevation Model (DEM):** Represents elevation data across the surveyed area.
+
+### Switching Between 2D Outputs
+
+1. Open the **Layers** panel.
+2. Under **Minimap**, find the available 2D outputs.
+3. Check the box beside the output you want to display.
+
+You can select multiple layers to view them together in the Minimap.
+
+{/* Add screenshot: Minimap displaying drone 2D outputs */}
+
+---
+
+## Viewing Drone Photos
+
+The **Drone Photos** feature allows you to access the original photographs captured during a drone survey.
+
+The photographs are linked to their capture locations, which are displayed on the Minimap.
+
+### Accessing Drone Photos
+
+1. Open the **Layers** panel.
+2. Under **3D Outputs**, enable **Drone Photos**.
+3. The photo locations appear on the Minimap.
+4. Select a location to view the corresponding photograph.
+
+{/* Add screenshot: Drone photo locations displayed on the Minimap */}
+
+### Navigating Between Photos
+
+When you open a drone photograph, a toolbar appears at the bottom of the Viewer.
+
+You can use it to:
+
+* **Previous / Next:** Move between photographs.
+* **Play:** Automatically move through the captured photographs.
+* **Playback Speed:** Change how quickly the photographs are displayed.
+* **Photo Information:** View details of the selected photograph.
+
+You can also select a different photo location directly from the Minimap to open that image.
+
+{/* Add screenshot: Drone photograph with the photo toolbar highlighted */}
