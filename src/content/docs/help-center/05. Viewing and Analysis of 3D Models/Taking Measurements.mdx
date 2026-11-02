@@ -4,7 +4,7 @@ sidebar:
   order: 6
 ---
 
-The Preimage Viewer allows you to take measurements directly from your 3D model. You can measure distances, areas, and angles, along with information such as elevation, slope, and height profiles.
+The Preimage Viewer allows you to take measurements directly from your 3D model. You can measure distances, areas, and angles, view height profiles, add reference measurements, and use cross-sections to inspect specific parts of your Point Cloud.
 
 ## Taking Measurements
 
@@ -14,12 +14,14 @@ Click the **Measurement** icon in the bottom toolbar to access the available mea
 * **Area (closed):** Measure the area within a selected boundary.
 * **Angle:** Measure the angle between selected points.
 * **Height Profile:** View height and elevation information along a selected section.
+* **Reference:** Add a known measurement as a reference for your scan.
 
 Select a tool and click on the model to mark the points you want to measure.
 
 Once you've placed the required points, **right-click to complete the measurement**. The measurement details will appear in the **Info Panel**.
 
-{/* Add screenshot: Measurement dropdown showing available tools */}
+![image](../../../../assets/hc-images/upload1.png)
+
 
 ## Understanding the Measurement Info Panel
 
@@ -35,7 +37,8 @@ You can also use the Info Panel to:
 * Locate the measurement in the Viewer.
 * Delete the measurement.
 
-{/* Add screenshot: Measurement Info Panel */}
+![image](../../../../assets/hc-images/upload1.png)
+
 
 ## Managing Measurements
 
@@ -52,15 +55,18 @@ You can also hide all measurements using the visibility control beside the Measu
 
 Measurements can be located from either the **Layers panel** or the **Info Panel**.
 
-{/* Add screenshot: Measurements section in the Layers panel */}
+![image](../../../../assets/hc-images/upload1.png)
+
 
 ## Reference Measurements
 
-Reference measurements are listed separately under **Reference Measurements** in the Layers panel.
+**Reference Measurements** allow you to add known measurements to your scan as a reference for scaling and calibration.
 
-You can expand this section to view existing reference measurements and show or hide them individually.
+You can create a reference measurement, enter the known distance, and save it to your scan.
 
-{/* Add screenshot: Reference Measurements section */}
+Once saved, reference measurements appear under **Reference Measurements** in the Layers panel. You can view them, show or hide them individually, and access them whenever needed.
+
+
 
 ## Using Height Profile
 
@@ -72,4 +78,32 @@ The **Info Panel** displays a graph of the selected section, along with informat
 
 You can expand the graph for a closer look or use **Refresh** and **Clear** to update or reset the profile.
 
-{/* Add screenshot: Height Profile graph and Info Panel */}
+![image](../../../../assets/hc-images/upload1.png)
+
+
+## Using Cross-Sections
+
+You can use the **Crop** tool to isolate and inspect specific sections of your Point Cloud.
+
+Unlike the measurement tools, the Crop tool is accessed directly from the **Layers** panel.
+
+### Creating a Cross-Section
+
+1. Open the **Layers** panel.
+2. Under **3D Outputs**, enable **Point Cloud**.
+3. Click the **Crop** icon beside the Point Cloud layer.
+4. A crop box appears around the Point Cloud, and the **Crop** panel opens on the right.
+
+You can adjust the crop box to focus on the section of the model you want to inspect.
+
+The Crop panel provides three controls:
+
+* **Move:** Change the position of the crop box.
+* **Rotate:** Adjust its orientation.
+* **Resize:** Change the dimensions of the selected region.
+
+You can also adjust the crop box using the position and dimension controls in the panel.
+
+This allows you to isolate specific areas of your Point Cloud and inspect their geometry without viewing the entire model.
+
+![image](../../../../assets/hc-images/upload1.png)
