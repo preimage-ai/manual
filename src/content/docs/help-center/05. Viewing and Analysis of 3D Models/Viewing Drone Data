@@ -1,9 +1,8 @@
 ---
-
-title: Working with Drone Data
+title: Using Compare Mode
 sidebar:
-order: 4
---------
+  order: 5
+---
 
 The Preimage Viewer allows you to view drone photographs and processed 2D and 3D outputs of your site.
 
