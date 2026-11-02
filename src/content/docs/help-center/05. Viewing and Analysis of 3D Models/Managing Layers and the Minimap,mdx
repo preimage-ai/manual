@@ -2,7 +2,7 @@
 
 title: Managing Layers and the Minimap
 sidebar:
-order: 2
+order: 3
 --------
 
 The **Layers** panel lets you manage the data displayed in the Viewer. You can select different outputs, control their visibility, and access annotations and measurements added to your scan.
