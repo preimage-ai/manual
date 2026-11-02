@@ -16,7 +16,7 @@ Open **Layers** to see the data available for your scan.
 The panel is organized into the following sections:
 
 * **Inputs:** Original data used to create your scan, such as 360° videos.
-* **Minimap:** Layers and information that can be displayed in the Minimap.
+* **Minimap:** Displays 2D outputs, including floorplans, along with annotations, hotspots, and capture paths.
 * **3D Outputs:** Processed outputs available for viewing, such as Virtual Tours, Point Clouds, and 360° Panoramas.
 * **Annotations:** Annotations added to your scan.
 * **Measurements:** Measurements created using the Viewer tools.
@@ -24,7 +24,8 @@ The panel is organized into the following sections:
 
 You can expand or collapse each section to see its contents. Use the search bar at the top to find a specific layer or item.
 
-{/* Add screenshot: Complete Layers panel showing all sections */}
+![image](../../../../assets/hc-images/upload1.png)
+
 
 ## Managing Layer Visibility
 
@@ -39,7 +40,6 @@ Some layers also have additional controls for adjusting opacity, downloading dat
 
 Hiding a layer does not delete it. You can enable it again whenever needed.
 
-{/* Add screenshot: Layers with different visibility settings */}
 
 ## Working with 3D Outputs
 
@@ -51,13 +51,13 @@ You can switch between available outputs or show supported outputs together.
 
 Outputs that are unavailable for the selected scan appear disabled.
 
-{/* Add screenshot: 3D Outputs section with Virtual Tour and Point Cloud */}
 
 ## Using the Minimap
 
 The **Minimap** provides a 2D view of your site, helping you understand your current location and navigate between different areas.
 
 The content displayed in the Minimap is controlled through the **Minimap** section of the Layers panel.
+
 
 ### Managing Minimap Layers
 
@@ -69,7 +69,7 @@ Check or uncheck individual layers to change what appears in the Minimap.
 
 Multiple layers can be displayed together.
 
-{/* Add screenshot: Minimap section with selected layers */}
+
 
 ### Resizing the Minimap
 
@@ -79,47 +79,10 @@ Keep it small while navigating the 3D Viewer, or expand it to fill the viewing a
 
 Use the controls in the Minimap header to expand or minimize it.
 
-{/* Add screenshot: Minimap expanded to fill the Viewer */}
+
 
 ### Using the Minimap with Multiple Views
 
 The Minimap is also available when working with multiple views. You can use it to reference and compare 2D information alongside different site outputs.
 
 For more information about multiple views, see **Working with Views**.
-
-## Managing Annotations and Measurements
-
-Annotations and measurements created in the Viewer are listed in their respective sections of the Layers panel.
-
-### Annotations
-
-The **Annotations** section lists annotations added to your scan.
-
-You can use the visibility controls to show or hide annotations without deleting them.
-
-This is useful when you want to view your site without annotation markers.
-
-{/* Add screenshot: Annotations section showing annotation visibility controls */}
-
-### Measurements
-
-The **Measurements** section lists the measurements created in your scan.
-
-You can:
-
-* Show or hide individual measurements using their checkboxes.
-* Switch between meters (m) and feet (ft).
-* Locate an existing measurement using the available controls.
-* Delete a measurement using the delete icon.
-
-You can also hide measurements using the visibility control in the section header.
-
-{/* Add screenshot: Measurement section showing units, visibility, and delete controls */}
-
-### Reference Measurements
-
-Reference measurements are listed separately under **Reference Measurements**.
-
-You can expand this section to review the available reference measurements and show or hide them individually.
-
-{/* Add screenshot: Reference Measurements section */}
