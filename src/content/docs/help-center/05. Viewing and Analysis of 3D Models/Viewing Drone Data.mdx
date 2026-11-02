@@ -4,79 +4,51 @@ sidebar:
   order: 5
 ---
 
-The Preimage Viewer allows you to view drone photographs and processed 2D and 3D outputs of your site.
+The Preimage Viewer lets you view and interact with drone data, including 3D outputs, 2D mapping outputs, and original drone photographs.
 
-You can access these through the **Layers** panel and switch between the available outputs.
+You can access these outputs through the **Layers** panel.
 
-## Viewing 3D Outputs
 
-Drone data can be processed into 3D models that allow you to inspect your site's geometry from different angles.
+## Viewing Drone Outputs
 
-### Point Cloud
+Drone outputs are organized into **3D Outputs** and **Minimap** in the Layers panel.
 
-A **Point Cloud** represents your site as a collection of 3D points, showing the shape and structure of the captured environment.
+### 3D Outputs
 
-To view the Point Cloud:
+Under **3D Outputs**, you can access available 3D data, such as Point Clouds and 3D models.
 
-1. Open the **Layers** panel.
-2. Under **3D Outputs**, select **Point Cloud**.
-3. The Point Cloud will appear in the Viewer.
+Select the output you want to display using the checkbox in the Layers panel. The selected output appears in the Viewer.
 
-You can rotate, pan, and zoom to inspect different parts of the model.
+### 2D Outputs
 
-{/* Add screenshot: Drone Point Cloud displayed in the Viewer */}
+Under **Minimap**, you can access 2D outputs such as Orthomosaics, Digital Surface Models (DSM), Digital Terrain Models (DTM), and Digital Elevation Models (DEM).
 
----
+Check or uncheck the available layers to control what appears in the Minimap. You can also display multiple layers together.
 
-## Viewing 2D Outputs
+![image](../../../../assets/hc-images/upload1.png)
 
-Drone surveys also generate 2D mapping outputs, which can be viewed through the **Minimap**.
-
-Depending on the data available for your scan, these may include:
-
-* **Orthomosaic:** A high-resolution aerial image created by combining multiple drone photographs into a single map.
-* **Digital Surface Model (DSM):** Shows surface elevations, including buildings, vegetation, and other objects.
-* **Digital Terrain Model (DTM):** Shows the elevation of the ground surface without buildings or vegetation.
-* **Digital Elevation Model (DEM):** Represents elevation data across the surveyed area.
-
-### Switching Between 2D Outputs
-
-1. Open the **Layers** panel.
-2. Under **Minimap**, find the available 2D outputs.
-3. Check the box beside the output you want to display.
-
-You can select multiple layers to view them together in the Minimap.
-
-{/* Add screenshot: Minimap displaying drone 2D outputs */}
-
----
 
 ## Viewing Drone Photos
 
-The **Drone Photos** feature allows you to access the original photographs captured during a drone survey.
+The **Drone Photos** feature lets you view the original photographs captured during a drone survey.
 
-The photographs are linked to their capture locations, which are displayed on the Minimap.
+When you enable **Drone Photos** under **3D Outputs**, photo locations appear in both the Viewer and the Minimap.
 
-### Accessing Drone Photos
+Click on a photo marker in either view to open the corresponding photograph.
 
-1. Open the **Layers** panel.
-2. Under **3D Outputs**, enable **Drone Photos**.
-3. The photo locations appear on the Minimap.
-4. Select a location to view the corresponding photograph.
+![image](../../../../assets/hc-images/upload1.png)
 
-{/* Add screenshot: Drone photo locations displayed on the Minimap */}
 
 ### Navigating Between Photos
 
-When you open a drone photograph, a toolbar appears at the bottom of the Viewer.
+When a photograph is open, a toolbar appears at the bottom of the Viewer.
 
 You can use it to:
 
 * **Previous / Next:** Move between photographs.
-* **Play:** Automatically move through the captured photographs.
-* **Playback Speed:** Change how quickly the photographs are displayed.
+* **Play:** Automatically move through the photographs.
+* **Playback Speed:** Adjust the playback speed.
 * **Photo Information:** View details of the selected photograph.
 
-You can also select a different photo location directly from the Minimap to open that image.
+![image](../../../../assets/hc-images/upload1.png)
 
-{/* Add screenshot: Drone photograph with the photo toolbar highlighted */}
