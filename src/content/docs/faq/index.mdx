@@ -1,114 +1,294 @@
 ---
-title: 'Preimage Frequently Asked Questions (FAQs)'
+title: 'Frequently Asked Questions'
+description: 'Practical answers about capturing sites, uploading scans, measurement accuracy, BIM workflows, sharing, and troubleshooting in Preimage.'
+lastUpdated: 2026-11-09
 ---
 
-### Server Location
-Our servers are located in the USA, ensuring robust performance and scalability.
+Find answers before your first capture, during processing, or while reviewing a site. Input types, outputs, downloads, and integrations depend on your workspace's enabled features and plan.
 
-### Scanning with 360 Cameras
-You can scan properties using 360 cameras by capturing videos or images during a walkthrough. Once the data is collected, upload it to the Preimage platform for processing into virtual tours, point clouds, or BIM-ready formats.
+For a walkthrough of the interface, start with the [Help Center](/help-center/). For integration examples, use the [Public API reference](/public-api/).
 
-### Using Only 360 Photos as Input
-Yes, we support 360 photos as input. Multiple outputs can be generated, including virtual tours, point clouds, and models derived from drone images or 360 captured videos.
+## Getting started
 
-### Measurement Tool Accuracy
-Our measurement tools offer an accuracy of 2-3 cm, depending on the quality of the input data and the processing pipeline used.
+### What can I do with Preimage?
 
-### GDPR Compliance
-Yes, we meet GDPR compliance requirements, ensuring data security and privacy for all users.
+Preimage turns site captures into browser-based records you can explore, compare, measure, and annotate. Depending on your input and selected outputs, these can include 360° virtual tours, point clouds, immersive Gaussian Splat scenes, floorplans, CAD/BIM outputs, and drone maps.
 
-### Capturing Multi-Storeyed Buildings
-Seamless capturing of multi-storeyed buildings is possible. However, for optimal results, careful planning and systematic scanning are recommended.
+Choose outputs for the job you need to do: a virtual tour for remote inspection, a point cloud for inspecting geometry, or CAD/BIM deliverables for a design workflow. Each output has its own processing status.
 
-### Progress Monitoring with Comparisons
-The system uses georeferencing and alignment algorithms to match locations for progress monitoring. For critical alignment, manual reference points can be added to enhance accuracy.
+### What's the difference between a workspace, project, and scan?
 
-### Time Required for Scanning and Processing
-Processing outputs such as point clouds and virtual tours are typically available within 2-3 hours after data upload.
+A **workspace** groups your team, access permissions, and projects. A **project** organizes a site and its captures. A **scan** records a capture with its date, description, input files, and generated outputs.
 
-### Blurring People During Scanning
-We apply a standard degree of blurring to protect privacy if people are visible during scanning.
+For repeat visits, add scans to the existing project and enter the actual capture date. This makes the site's history easier to navigate and compare.
 
-### Custom-Trained Projects for Segment Detection
-Yes, custom-trained models can be developed to detect different segments based on specific requirements.
+### Do I need to install software to review a site?
 
-### Recommended Cameras for Scanning
-We recommend using Insta360 cameras or Matterport Pro series cameras for optimal results.
+You can review processed scans in the web viewer. The mobile app supports capture and recording management with supported cameras. You do not need to install a desktop CAD application just to explore a virtual tour or point cloud in Preimage.
 
-### Transferring Models to Other BIM Software
-Yes, processed models can be exported to popular BIM software like Revit and AutoCAD.
+For large models or several comparison views, a desktop browser with a capable graphics device is usually the more practical choice.
 
-### Georeference Requirement for Drone Inputs
-Georeferencing is required for accurate alignment of drone inputs, especially when combining with other data sources.
+### Why can't I see an input type, output, or tool shown in the documentation?
 
-### Manual Markup by Uploading PDFs
-Yes, you can upload PDFs and manually markup areas within the Preimage platform.
+Check that you're in the correct workspace and scan. Availability can depend on workspace settings, your role, your plan, and whether that output has been requested and completed. Some options are available only for particular input types.
 
-### BIM Model Formats
-We support exporting BIM models in common formats like IFC and RVT (Revit).
+Ask your workspace admin about access. If an expected option is still missing, contact support with the workspace name and scan link.
 
-### Uploading Floorplans
-Floorplans can be uploaded in PDF or image formats. These are used as a reference for alignment and annotation.
+## Cameras and site capture
 
-### Automatic Floorplan Alignment
-Yes, floorplan alignment is automated using our algorithms, though manual adjustments are also possible for higher precision.
+### Which camera should I use? Can I scan with my phone?
 
-### Scanning Using Mobile Phones
-Yes, our platform supports scanning with mobile phones for certain use cases, although results may vary compared to specialized cameras.
+The standard video workflow uses **360° recordings**, including supported Insta360 INSV files and stitched 360° MP4s. The mobile app can connect to supported Insta360 cameras and control recording from your phone.
 
-### Sample Deviation Reports
-Sample deviation reports are available upon request. These showcase how comparisons are visualized and deviations are calculated.
+A regular phone video is not equivalent to a 360° recording. Before buying a camera or planning a capture with another device, confirm the camera model, recording mode, and export settings with Preimage. A short test recording is a useful compatibility check.
 
-### Creating BIM from Lidar Point Clouds
-Yes, Lidar point clouds can be processed into BIM models using our platform.
+### Do I need internet access while recording?
 
-### On-Prem Deployment
-On-premises deployment is available for enterprises requiring enhanced control over data.
+You can record with the mobile app and a supported camera without internet access, then upload later. Keep sufficient battery and storage on the camera and phone, and retain your original recordings until the upload and outputs have been checked.
 
-### Scanning Services
-Yes, we offer scanning services, including partnerships with professionals for site documentation.
+Internet access is required to upload data for cloud processing. See [Connecting Your Camera and Recording](/help-center/08-mobile-app-capture-and-view/connecting-your-camera-and-recording/).
 
-### API Availability
-Yes, we provide an API for integration with other applications and workflows.
+### How should I walk through a site for a useful reconstruction?
 
-### Autodesk Construction Cloud Integration
-Integration with Autodesk Construction Cloud is under active development for seamless collaboration and project management.
+Keep the camera steady, the lenses clean, and your pace slow and consistent. Cover connecting routes between rooms as well as the rooms themselves. Take care at doorways, turns, and transitions between bright and dark areas; abrupt movement and motion blur make these harder to reconstruct.
 
-### ESRI ArcGIS Integration
-Integration with ESRI ArcGIS is planned for geospatial data compatibility.
+Use adequate lighting and overlapping coverage. Revisit recognizable areas where practical so the capture has connected routes. See [Capturing Your First 3D Space](/help-center/02-site-capture-and-data-collection/capturing-your-first-3d-space/).
 
-### Error Finding with the App
-The app assists in error detection by comparing current conditions to models and highlighting deviations.
+### What kinds of areas are difficult to capture?
 
-### Deviation Detection
-Deviation detection is automated but can be manually adjusted for refinement.
+Dark rooms, blank or repetitive surfaces, glass, mirrors, moving crowds, and areas hidden behind equipment can produce gaps or uncertain geometry. A reconstruction can only use what the camera actually sees.
 
-### Scanning Workflow with 360 Video
-You can record multiple 360 videos consecutively. There is no need to wait after each recording.
+Improve lighting, capture important surfaces from several positions, and revisit missed areas before leaving. A file passing upload validation does not guarantee that every part of the site can be reconstructed.
 
-### Re-recording Guidance
-Our platform provides feedback on video quality during upload. If issues are detected, you will be notified to re-record.
+### Can I use several recordings or capture multiple floors?
 
-### Updating Query Resolved Status
-Query statuses can be updated directly within the app for better workflow management.
+The video uploader supports multiple files in one scan, subject to its file limit. Include the original files required for each recording, including both parts of a paired INSV capture.
 
-### Day-by-Day Comparisons
-Day-by-day comparisons use timestamps and georeferencing to align data. Coordination tools in the platform facilitate collaboration.
+For a multi-storey building, organize captures by floor and capture date so each scan can be associated with the correct reference. Decide how large or disconnected areas should be split before a substantial survey; support can help plan that workflow.
 
-### Uploading IFC Files
-IFC files can be uploaded to the platform for integration with other project data.
+### Can I create a walkthrough from individual 360° photos?
 
-### Uploading Point Clouds
-Point clouds are fully supported and can be uploaded in standard formats like LAS or E57.
+Use 360° video for the standard walkthrough workflow. The image-upload workflow is intended for drone photo sets; JPEG acceptance alone does not establish support for a set of still panoramas.
 
-### Replacing Laser Scanning
-While 360 scanning offers significant advantages in speed and cost, laser scanning provides higher precision and is still preferred for certain applications.
+If you already have only 360° photos, send support a representative sample and describe the outputs you need before planning further capture around that workflow.
 
-### Differences Between Laser and Scanned Data
-Laser scanning typically produces highly accurate point clouds suitable for detailed analysis. 360 scans are faster and more cost-effective but may have slightly lower precision.
+### What should I prepare for drone mapping?
 
-### Downloading Models to Revit
-Yes, models processed in Preimage can be downloaded and imported into Revit.
+Use sharp, overlapping photographs with their original EXIF metadata. The image uploader is intended for a single camera model per scan. Include suitable oblique coverage when vertical surfaces matter, rather than relying only on downward-facing images.
 
-### Point Cloud Budget per Square Meter
-The budget varies based on processing requirements. Contact us for a detailed quote tailored to your project needs.
+For a georeferenced deliverable, establish the coordinate system, units, and control requirements before capture. Tell Preimage if the job requires surveyed ground control or independent checkpoints. See [Drone Capture for Large Sites](/help-center/02-site-capture-and-data-collection/drone-capture-for-large-sites/).
+
+## Uploads and processing
+
+### Which file formats can I upload?
+
+The standard browser scan uploader accepts the following file types where that input is enabled:
+
+| Input | Accepted files | Preparation |
+| --- | --- | --- |
+| 360° video | `.mp4`, `.insv` | MP4s must be stitched 360° panoramas with a 2:1 width-to-height ratio. Keep required INSV pairs together. |
+| Drone photographs | `.jpg`, `.jpeg` | Preserve EXIF metadata and use one camera model per scan. |
+| Point clouds | `.ply`, `.las`, `.laz`, `.e57`, `.pts`, `.xyz` | Check coordinates, units, and color information before upload. |
+
+Floorplans and supporting documents use separate upload controls. Their accepted formats differ from the scan inputs above. Changing a filename extension does not convert a file.
+
+### What are the file-count limits for one scan?
+
+The current browser scan uploader allows up to **5 video files**, **2,000 drone photographs**, or **5 point cloud files** per scan. A paired INSV recording uses two file slots. Supporting-file uploads have separate limits.
+
+Follow any restrictions shown in your uploader. If your dataset exceeds them, ask support how to split or submit it while preserving the connections and references needed for processing.
+
+### Why is my MP4 or INSV rejected?
+
+For MP4, check that you exported a complete, stitched **360° equirectangular video at 2:1**, rather than a cropped, reframed, or ordinary perspective video.
+
+For INSV, some recording modes produce separate front- and back-camera files; upload both. Other supported recordings contain the complete panorama or both views in one file. Timelapse uploads require supported INSV recordings.
+
+Keep the original files intact. If validation still fails, send support the camera model, recording mode, filenames, and exact error message.
+
+### What do I need to check before uploading a point cloud?
+
+Confirm the coordinate system and units, and include RGB colors where available. Large geographic coordinates, latitude/longitude values, and incorrectly interpreted units can make a cloud appear misplaced or incorrectly scaled. PTS and XYZ files also need a supported text layout.
+
+An accepted extension is a format check, not confirmation that the cloud is suitable for every output. For an unfamiliar scanner export, validate a sample before submitting the full dataset.
+
+### How long will processing take, and can I close the browser?
+
+Processing time depends on the amount and quality of data, requested outputs, and queue demand. Check the scan's status and any estimate shown in the app; a single turnaround time does not apply to every job.
+
+Wait until the upload has completed and the app confirms submission before closing the browser. After cloud processing has started, you can return later to check its progress. Large or complex outputs may finish at different times.
+
+### My scan is queued, stuck, or failed. What should I do?
+
+First check whether **uploading** has finished or the scan is already **processing**. Confirm your connection for an unfinished upload, then reopen the scan to check its current status. Read the error on the affected output; one failed output does not necessarily mean every output failed.
+
+If the state remains unchanged or processing fails, send support the scan link and error details. Avoid repeatedly creating duplicate scans while the original job is being investigated.
+
+## Accuracy, scale, and alignment
+
+### How accurate are measurements? Is 2–3 cm guaranteed?
+
+Measurement accuracy depends on the capture method, coverage, image quality, reconstruction, scale, and alignment. A fixed 2–3 cm accuracy claim should not be treated as a guarantee for every scan or every measurement.
+
+Check the scan against independently measured distances, ideally in several parts of the site. If you have a required tolerance, agree the capture method and validation procedure with Preimage before the survey.
+
+### What is a reference measurement, and when should I add one?
+
+A reference measurement records a known real-world distance for scaling and calibration. Use clearly identifiable endpoints and an independently measured distance; estimating it from the same reconstruction does not provide an independent check.
+
+In the viewer, use **Measurements → Reference**, enter the known distance, and save it. Check the resulting scale before relying on other dimensions. See [Taking Measurements](/help-center/05-viewing-and-analysis-of-3d-models/taking-measurements/).
+
+### Do I need GPS, a floorplan, or an earlier scan?
+
+Choose a reference when the new scan needs to register to existing project data. Scan setup supports alignment using an available previous scan, floorplan, BIM model, or uploaded GPX track. A floorplan reference also asks for the capture's starting position.
+
+A local site record and a deliverable tied to surveyed real-world coordinates have different requirements. GPS alone does not validate the dimensions or alignment of a reconstruction.
+
+### Does automatic alignment mean I can skip checking the result?
+
+Check it before comparing dates, taking critical dimensions, or reporting a design difference. Look at recognizable walls, corners, and openings in several areas. Confirm the floor, scale, orientation, and reference drawing revision.
+
+If two views do not agree, investigate alignment first. A registration offset can look like a construction deviation. Report the affected scan and reference to support if the alignment needs correction.
+
+### Can 360° capture replace a laser survey?
+
+Choose the capture method around the required detail and tolerance. 360° video is useful for frequent visual documentation and remote review; laser scanning can be appropriate when the job needs tighter geometric control or detailed survey data.
+
+Preimage accepts supported point cloud uploads, so existing scanner data can also be part of a workflow. Confirm the expected accuracy, coverage, and deliverables before choosing a method.
+
+## Viewing, measurements, and progress
+
+### What's the difference between a virtual tour, point cloud, and Gaussian Splat?
+
+| Output | Useful for |
+| --- | --- |
+| **Virtual tour** | Reviewing captured 360° imagery from positions along the site walkthrough. |
+| **Point cloud** | Inspecting reconstructed or uploaded 3D points, geometry, sections, and supported measurements. |
+| **Gaussian Splat / immersive tour** | Exploring a continuous, photorealistic representation of the captured space. |
+
+A convincing visual appearance does not establish geometric accuracy. Use appropriately scaled and validated geometric data for measurement and CAD decisions. See Preimage's [Gaussian Splatting overview](https://www.preimage.ai/blog/how-gaussian-splatting-ai-and-360deg-cameras-bring-spaces-to-life).
+
+### How do I compare the same area across different dates?
+
+Open **Views / Compare Mode**, add another view, and choose the capture date in each pane. Select the relevant output from **Layers**. Navigation is synchronized so you can inspect corresponding locations together.
+
+The viewer supports up to **four views on desktop** and **two on phone/tablet layouts**. Reliable comparison still depends on the scans being aligned. See [Using Compare Mode](/help-center/05-viewing-and-analysis-of-3d-models/using-compare-mode/).
+
+### Which measurements can I take, and are they saved automatically?
+
+Available tools include **Line**, **Area**, **Angle**, **Height Profile**, and **Reference**. Their usefulness depends on the output and geometry available in the active view.
+
+New measurements are initially unsaved. Review the details in the **Info Panel** and use **Save** to retain them. Saved measurements appear in **Layers**, where you can locate them, change visibility, and switch between meters and feet.
+
+### How do I inspect a cross-section or an elevation profile?
+
+Enable **Point Cloud** in **Layers**, then use its **Crop** control to isolate a region. Move, rotate, and resize the crop box to inspect the section you need.
+
+Use **Height Profile** from the measurement tools to inspect elevation changes along a selected section. See [Taking Measurements](/help-center/05-viewing-and-analysis-of-3d-models/taking-measurements/) for the controls and interpretation.
+
+### Does Preimage automatically find every defect or calculate completed work?
+
+You can compare dates, review captured conditions against a drawing or BIM model, and record observations as annotations. Those review tools do not establish that every defect has been detected or that every scheduled task is complete.
+
+Where progress analytics or specialist reports are enabled, review their coverage and results for your project. Confirm required classifications, quantities, and report outputs with Preimage. See [Construction Progress Tracking](/help-center/09-advanced-workflows-and-best-practices/construction-progress-tracking/).
+
+## Floorplans, CAD, BIM, and integrations
+
+### Can I upload a PDF floorplan? What about DWG or DXF?
+
+The floorplan uploader accepts images, PDFs, DWG, and DXF files. **PDF upload uses the first page** as the floorplan image. If the required drawing is on another page, prepare that page as a separate file first.
+
+Use the correct floor and drawing revision, and establish the plan's real-world scale. Workspace admin permissions are required for floorplan administration actions.
+
+### Is uploading a floorplan the same as generating an as-built drawing?
+
+An uploaded floorplan is a **reference** for alignment, navigation, and comparison. It does not become an as-built drawing just because a scan is placed over it.
+
+A generated floorplan or CAD output is a separate deliverable that must be selected and processed. Review its geometry, coverage, and dimensions against the capture before using it for design or documentation.
+
+### Can I use the outputs in Revit or AutoCAD? Is native RVT export included?
+
+Check the completed scan's downloads for the deliverables actually generated. **IFC** is the standard BIM exchange output in the CAD workflow; CAD drawing deliverables depend on the selected output and settings. Use your target application's supported import or linking workflow.
+
+Viewing an existing Revit model through the Autodesk integration is separate from generating a native RVT file. Do not assume that an RVT export, a particular level of detail, or a fully detailed Revit model is included; agree those requirements with Preimage before processing.
+
+### Are generated CAD/BIM models ready for detailed design or construction?
+
+Generated models are derived from the available capture and selected settings. CAD and schematic floorplan options may be labeled **Alpha** in scan setup. Review missing or occluded elements, openings, dimensions, and classifications before using a deliverable downstream.
+
+If you need a defined level of detail, specific element types, or a checked drawing package, agree the scope and acceptance criteria for that deliverable.
+
+### What does the Autodesk integration let me do?
+
+For workspaces with Autodesk integration enabled, you can load accessible design models for review alongside captured site data. The supported workflow includes Autodesk model selection and scan/model comparison; available models depend on your Autodesk access and setup.
+
+Confirm that the model is aligned to the capture before assessing differences. See [Autodesk Integration](/help-center/07-integrations-and-output-exports/autodesk-integration/) and [BIM & Floorplan Comparison](/help-center/09-advanced-workflows-and-best-practices/deviation-analysis/).
+
+### Can I integrate Preimage with another system?
+
+Preimage provides a **GraphQL API** authenticated with a workspace API key in the `x-api-key` header. Queries are scoped to that workspace and can retrieve project, scan, output, and annotation data. API access depends on your plan and workspace setup.
+
+Start with the [Public API reference](/public-api/) for the endpoint, supported operations, and examples. For a named third-party integration or custom automation, confirm the required workflow with Preimage rather than assuming that a direct connector is available.
+
+## Collaboration and privacy
+
+### How do I record an issue and assign it to someone?
+
+Create an **Annotation** at the relevant location in the viewer. Add a description, assignees, watchers, tags, status, and supporting attachments, then save it. Update the status as the issue is reviewed or resolved.
+
+Use the **Annotations Notes** page to search and filter observations across the workspace. See [Creating and Managing Annotations](/help-center/06-collaboration-and-sharing/creating-and-managing-annotations/).
+
+### Can I give someone view-only access or send a link to a location?
+
+Workspace roles control what team members can do. A **Reader** is intended for viewing; users who need to create or edit data need the appropriate role. Your workspace admin can manage invitations and permissions.
+
+The viewer also provides location/hotspot sharing controls. A link and permission to access its contents are separate: check the intended sharing mode and recipient access before distributing it. See [Managing Team Members and Roles](/help-center/03-project-management-and-administration/managing-team-members-and-roles/).
+
+### Does Preimage blur people automatically?
+
+Scan setup includes an **Anonymization** option that blurs people detected in processed imagery when enabled. Check the setting for your scan and review the processed result before sharing sensitive footage.
+
+Do not assume it removes every face, license plate, name, document, or other identifying detail, or that it changes your original recording. The [pricing page](https://www.preimage.ai/pricing) lists face blurring among the available features.
+
+### Where is my data stored? What if I have GDPR or on-premises requirements?
+
+Confirm the storage and processing arrangements that apply to your workspace with Preimage. For regional hosting requirements, request confirmation of storage and processing locations, including backup and transfer arrangements.
+
+For a security review, request the relevant privacy documentation and contractual terms, and describe any retention, deletion, or on-premises requirements. These need an explicit agreement. See the [Privacy Policies and Legal Notices](https://www.preimage.ai/terms).
+
+## Plans, downloads, and getting help
+
+### How much does it cost, and what does my plan include?
+
+Use the [current pricing page](https://www.preimage.ai/pricing) and your workspace's payment information for plan details. Plans differ in features such as team access, hosting, downloads, API access, and integrations.
+
+For recurring scans, large drone datasets, or custom deliverables, confirm the scope and any additional processing charges before submitting the work. Your order or enterprise agreement defines the purchased service.
+
+### How long are my scans hosted? Can I use them offline?
+
+Hosting duration and offline-export availability depend on your plan or agreement. Check those terms before treating Preimage as a long-term archive or planning an offline handover.
+
+Download the deliverables you are entitled to retain and keep your original capture files. A browser viewer link is different from an offline package. See [pricing and plan features](https://www.preimage.ai/pricing).
+
+### Why can't I download an output, or why has a download link stopped working?
+
+Check that the output completed successfully, that you have access to the scan, and that downloads are included for your workspace. A visible output is not necessarily an available download in every plan.
+
+Download links can expire. Reopen the scan and request a fresh download from the app. If it still fails, send support the scan link, output type, and error message.
+
+### Can I request custom AI classes, reports, or deployment arrangements?
+
+The [Enterprise plan](https://www.preimage.ai/pricing) lists customization options including AI training and report formats. Describe the classes or outputs you need, provide representative data, and agree the delivery and validation scope with the team.
+
+Deployment arrangements and specialist integrations need separate confirmation; they should not be assumed to be included in a standard scan purchase.
+
+### What should I send support so the issue can be investigated?
+
+Email [support@preimage.ai](mailto:support@preimage.ai) with:
+
+- Your workspace and project name, plus the scan link.
+- What you expected and what happened, including the exact error and approximate time.
+- The affected input or output type, camera model and recording mode where relevant, and filenames.
+- Your browser/device and a screenshot or short recording of the issue.
+
+For scale or alignment problems, include the reference used and an independently measured check distance. Keep API keys, passwords, and other credentials out of screenshots and messages.
