@@ -14,6 +14,12 @@ export default defineConfig({
   site: "https://docs.preimage.ai",
   output: "static",
   trailingSlash: "always",
+  redirects: {
+    "/help-center/11-whats-new-and-release-notes/": "/changelog/",
+    "/help-center/11-whats-new-and-release-notes/whats-new-in-preimage-latest-updates/": "/changelog/",
+    "/help-center/11-whats-new-and-release-notes/release-notes---q2-2025-update/": "/changelog/",
+    "/help-center/11-whats-new-and-release-notes/release-notes-q2-2025-update/": "/changelog/",
+  },
   integrations: [
     starlight({
       title: "Preimage",
@@ -61,12 +67,12 @@ export default defineConfig({
                 ["Mobile app", "08. Mobile App Capture and View"],
                 ["Analysis and progress", "09. Advanced Workflows and Best Practices"],
                 ["Troubleshooting", "10. FAQs and Troubleshooting"],
-                ["Product updates", "11. Whats New and Release Notes"],
               ].map(([label, directory]) => ({
                 label,
                 autogenerate: { directory: `help-center/${directory}` },
                 collapsed: true,
               })),
+              { label: "Changelog", link: "/changelog/" },
             ],
           },
           {
