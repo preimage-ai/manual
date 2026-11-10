@@ -13,12 +13,13 @@ import starlightSidebarTopicsDropdownPlugin from "starlight-sidebar-topics-dropd
 export default defineConfig({
   site: "https://docs.preimage.ai",
   output: "static",
+  trailingSlash: "always",
   integrations: [
     starlight({
       title: "Preimage",
       logo: {
-        src: "./src/assets/blank_logo.svg",
-        replacesTitle: true,
+        src: "./src/assets/logo.svg",
+        replacesTitle: false,
       },
       customCss: [
         "./src/styles/tailwind.css",
@@ -48,10 +49,24 @@ export default defineConfig({
             link: "/help-center",
             icon: "open-book",
             items: [
-              {
-                label: "Help Center",
-                autogenerate: { directory: "help-center" },
-              },
+              { label: "Start here", link: "/help-center/" },
+              ...[
+                ["Getting started", "01. Getting Started"],
+                ["Site capture", "02. Site Capture and Data Collection"],
+                ["Projects and teams", "03. Project Management and Administration"],
+                ["Uploads and processing", "04. Uploading and Processing Your Data"],
+                ["Using the viewer", "05. Viewing and Analysis of 3D Models"],
+                ["Annotations and collaboration", "06. Collaboration and Sharing"],
+                ["Exports and integrations", "07. Integrations and Output Exports"],
+                ["Mobile app", "08. Mobile App Capture and View"],
+                ["Analysis and progress", "09. Advanced Workflows and Best Practices"],
+                ["Troubleshooting", "10. FAQs and Troubleshooting"],
+                ["Product updates", "11. Whats New and Release Notes"],
+              ].map(([label, directory]) => ({
+                label,
+                autogenerate: { directory: `help-center/${directory}` },
+                collapsed: true,
+              })),
             ],
           },
           {

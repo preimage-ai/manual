@@ -4,23 +4,21 @@ sidebar:
     order: 1
 ---
 
-If your scan fails or gets stuck in processing, try the following steps:
+Check the scan and the affected output before uploading another copy of the same dataset.
 
-## Basic Checks:
-- Make sure the file format is supported (.mp4, .jpg, .las, .e57, etc.)
+## Identify the stage
 
-- Avoid special characters (&, %, #) in file names
+| What you see | What to do |
+| --- | --- |
+| **Upload incomplete** | Check the connection and upload session. Use [Troubleshooting Upload Issues](../../04-uploading-and-processing-your-data/troubleshooting-upload-issues/). |
+| **Queued or processing** | Check each output's status. Automated outputs are delivered within 3 hours after upload; service outputs take 1–2 days on average. |
+| **Output failed** | Record the exact error and affected output. Preserve the scan and contact support for investigation. |
+| **Output completed but looks wrong** | Check visibility, scale, alignment, and coverage. See [Improving Model Quality](../improving-model-quality-issues/). |
 
-- Ensure upload is complete and not interrupted
+A failed output does not necessarily mean the other outputs failed. Avoid deleting the scan or repeatedly re-uploading while the original request is being investigated.
 
-- For video uploads, verify that the file is not corrupted or incomplete
+## Information to include
 
-<br/>
+Email [support@preimage.ai](mailto:support@preimage.ai) with the workspace, scan link, affected output, time of the error, and a screenshot. Include camera model, recording mode, or point cloud format where relevant.
 
-## If You See:
-- “Processing failed”: The scan may be too dark, too shaky, or missing data
-
-- “Unsupported file”: Check file format and size limits
-
-- “Stuck in queue”: Wait ~10–20 minutes or refresh. Re-upload if needed.
-
+If an automated output exceeds its delivery window, contact support with the same details. For a service output, refer to the scope and timing agreed for that request.

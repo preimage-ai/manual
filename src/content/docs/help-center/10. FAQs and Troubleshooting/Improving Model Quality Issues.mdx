@@ -4,28 +4,29 @@ sidebar:
     order: 2
 ---
 
-If your 3D model, point cloud, or segmentation output looks off:
+First identify whether the problem is visibility, scale, alignment, capture coverage, or classification. These need different fixes.
 
-## For 360 Video:
+## Check the viewer
 
-- Use steady motion and walk at a relaxed pace
+- Select the correct scan date and enable the required output in **Layers**.
+- Check whether a crop box or hidden segmentation classes are excluding the area.
+- Compare a known distance with a **Reference** measurement to check scale.
+- Check the floor, orientation, and reference drawing before interpreting an alignment offset as a site deviation.
 
-- Avoid rapid head turns or camera shakes
+See [Taking Measurements](../../05-viewing-and-analysis-of-3d-models/taking-measurements/) and [BIM & Floorplan Comparison](../../09-advanced-workflows-and-best-practices/deviation-analysis/).
 
-- Ensure good lighting, especially indoors
+## Check capture coverage
 
-- Use an overhead mount or hardhat mount for stability
+For 360° video, review dark areas, abrupt motion, disconnected routes, and missed rooms. Glass, mirrors, and hidden surfaces may not reconstruct reliably. Capture extra coverage where possible.
 
+![Capture guidance for a connected site walkthrough](../../../../assets/hc-images/scanninginstructions.png)
 
-![image](../../../../assets/hc-images/scanninginstructions.png)
+For drone photographs, check sharpness, overlap, coverage at the site edges, and views of important vertical surfaces. Keep original metadata intact.
 
-<br/>
+## Check classifications
 
-## For Drone Images:
-- Ensure 70–80% overlap between photos
+Compare **Class Colors** with **Real Colors** in the segmentation panel. An incorrect class label is different from missing geometry. Record the location and expected class when reporting a classification issue.
 
-- Maintain consistent altitude and smooth flight paths
+## Request a review
 
-- Avoid overexposure or blurry images
-
-
+Send support the scan link, screenshots of the affected area, and any independent measurements or reference drawing. Confirm whether a recapture is needed before repeating a large survey.

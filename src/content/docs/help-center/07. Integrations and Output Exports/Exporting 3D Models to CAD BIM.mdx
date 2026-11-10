@@ -4,26 +4,33 @@ sidebar:
     order: 1
 ---
 
-Preimage makes it easy to export your processed 3D models into industry-standard CAD and BIM formats. These exports allow seamless handoff into architectural or construction workflows using tools like Revit, AutoCAD, and BIM360.
+Download completed outputs for use in your downstream tools. The files available depend on the requested output, processing result, and your workspace's download access.
 
-<br/>
+## Common deliverables
 
-## Supported Export Formats
-
-| Output Type | Formats |
+| Output | Standard deliverable |
 | --- | --- |
-| **Point Cloud** | `.ply`, `.e57`, `.las`, `.xyz` |
-| **Mesh Models** | `.obj`, `.glb`, `.fbx` |
-| **Floor Plans** | `.dxf`, `.svg`, `.json` |
-| **BIM Models** | `.ifc`, `.rvt` (LOD100–300 support) |
-| **Orthophotos** | `.tiff`, `.jpeg`, `.png` |
+| **Point cloud** | LAS point cloud data. Other files depend on the output provided. |
+| **Automated CAD/BIM** | IFC model. |
+| **Schematic floorplan** | PDF drawing sheets. |
+| **Orthomosaic, surface, or terrain map** | GeoTIFF raster. |
+| **Gaussian Splat scene** | The scene file or package provided for that output. Keep accompanying files together. |
 
-<br/>
+Use the file list shown for the completed scan to confirm the exact deliverables. An accepted **input** format is not automatically an available **export** format.
 
-## How to Export to CAD/BIM
+## Download an output
 
-1. Open your **project dashboard**.
-2. Navigate to the **“Outputs”** tab.
-3. Select the relevant scan or processed output.
-4. Click on **“Export”**.
-5. Choose the desired format (e.g., `.ifc`, `.dxf`, `.obj`) and download.
+1. Open the project and select the scan.
+2. Find the required output and check that processing completed successfully.
+3. Use its download control and select from the files offered.
+4. Retain any companion files and check units and coordinates in the receiving application.
+
+Download links can expire. Request a fresh link from the scan if a previous link stops working.
+
+## Working with Revit and AutoCAD
+
+Use the receiving application's supported import or linking workflow for the delivered files. **Viewing a Revit model through Autodesk integration is separate from generating a native RVT file.**
+
+For native authoring files, DWG/DXF drawing packages, a specified level of detail, or a checked model, confirm the service scope with Preimage. Those deliverables should not be inferred from an IFC export alone.
+
+See [Generating Floor Plans and CAD Drawings](../generating-floor-plans-and-cad-drawings/) and the [CAD/BIM FAQ](/faq/#floorplans-cad-bim-and-integrations).

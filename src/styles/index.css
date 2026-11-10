@@ -4,7 +4,7 @@
 	--sl-color-accent-low: #23387c;
 }
 
-a {
-	color: inherit;
-	background: inherit;
+:root[data-theme='light'] {
+	--sl-color-text-accent: #264a9e;
+	--sl-color-accent-low: #e6edff;
 }

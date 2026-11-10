@@ -4,85 +4,28 @@ sidebar:
     order: 2
 ---
 
-# Drone Capture for Large Sites
+Use overlapping drone photographs to create site maps and 3D outputs. The standard image uploader accepts **JPEG photographs with their original EXIF metadata**, from one camera model per scan.
 
-Drone mapping is ideal for capturing expansive sites such as construction zones, infrastructure projects, landscapes, or campuses. Preimage supports photogrammetry from unordered drone images and drone videos, enabling rapid transformation into 3D models, point clouds, elevation maps, and virtual tours.
+## Plan the required outputs
 
-## **Equipment Setup**
+Decide whether you need an orthomosaic, a surface or terrain model, a point cloud, or a 3D site view. Coverage and ground resolution should match the detail needed in the deliverable.
 
-### 1. Recommended Drone Types
+For a georeferenced survey, agree the coordinate system, units, ground control, and independent checkpoints before capture. Camera geotags and surveyed control have different roles; confirm the required survey accuracy with your project team.
 
-- **Mapping-Ready Drones**:
-    - DJI Mavic 3 Enterprise (RTK-enabled)
-    - DJI Phantom 4 RTK
-    - DJI Mini 4 Pro (for smaller projects or tighter budgets)
-- **Camera Requirements**:
-    - High-resolution RGB camera (12 MP+)
-    - Adjustable shutter speed and focus
-    - Gimbal-stabilized
+## Capture usable coverage
 
-### 2. Data Types Supported by Preimage
+- Capture sharp, overlapping images across the whole site, including its edges.
+- Use consistent exposure and sufficient light to retain surface detail.
+- Include oblique coverage when buildings and vertical surfaces matter.
+- Preserve the original photographs and EXIF metadata; avoid resizing or stripping metadata before upload.
+- Check for blur, gaps, reflections, and occluded areas before leaving the site.
 
-- Unordered images
-- Drone videos (with or without GPS metadata)
-- GPS time series (paired or separate .txt)
-- IMU (optional)
-- Control points (GCPs or visual markers)
+Plan flight height, overlap, and timing for the site, equipment, conditions, and required detail. A single altitude or time-of-day recommendation does not suit every survey.
 
-<br/>
+## Check before upload
 
-## **Pre-Flight Planning**
+The browser uploader allows up to **2,000 drone photographs per scan**. Keep one camera model per scan and confirm any control-data requirements before submission.
 
-### 1. Define the Survey Area
+The standard video uploader is for 360° recordings. If you have ordinary drone video or an unusual dataset, confirm the processing workflow with support before submitting it.
 
-- Use tools like **DJI GS Pro**, **Pix4Dcapture**, or **Drone Deploy** to outline flight paths.
-- Ensure overlap margins:
-    - **80% front overlap**
-    - **70% side overlap**
-
-### 2. Altitude Settings
-
-- **60–120m** altitude is typical for large sites.
-    - Higher altitude = faster coverage, lower detail
-    - Lower altitude = better resolution, more processing time
-
-### 3. Weather & Light Conditions
-
-- Fly between **10 AM–2 PM** for optimal sunlight (minimize shadows).
-- Avoid rainy, foggy, or windy conditions.
-
-<br/>
-
-## **Capture Tips**
-
-### 1. For **Photo Missions**
-
-- **Grid or double-grid patterns** work best for flat areas.
-- For 3D context (e.g., buildings), fly **at an angle (oblique shots)** at a lower altitude.
-- If using control points (GCPs), mark them visibly and measure accurately with GNSS.
-
-### 2. For **Video Missions**
-
-- Maintain a **consistent speed and altitude**.
-- Use slow, steady motions and keep the drone pointed in the same direction.
-- Recommended: Add GPS time stamps (EXIF) or upload separate GPS/IMU logs for improved accuracy.
-
-### 3. Control Points (Optional but Recommended)
-
-- Use **visible checkerboard targets** or colored crosses.
-- Required for:
-    - Geo-referencing to real-world coordinates
-    - Higher accuracy for maps, models, or CAD overlays
-
-<br/>
-
-## **Quality Checklist**
-
-| ✅ Check | Description |
-| --- | --- |
-| ✅ Even Lighting | Avoids shadows that confuse the algorithm |
-| ✅ No motion blur | Fast shutter speed = sharper images |
-| ✅ Consistent overlap | Ensures full coverage for photogrammetry |
-| ✅ Geotagged images or video | Enables faster and more accurate alignment |
-| ✅ Optional GCPs | Required for survey-grade outputs |
-
+Next: [Upload images and choose outputs](../../04-uploading-and-processing-your-data/uploading-images-and-videos-to-preimage/).

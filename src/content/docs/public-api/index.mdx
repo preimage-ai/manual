@@ -1,8 +1,8 @@
 ---
-title: 'Preimage GraphQL API Documentation'
+title: 'GraphQL API Reference'
 ---
 
-## 🧭 Introduction
+## Introduction
 
 Preimage’s GraphQL API allows developers to programmatically access digital twin data, including projects, scans, inputs, outputs, annotations, virtual tours, and 3D model files.
 
@@ -14,7 +14,7 @@ It is used for:
 
 ---
 
-## 🔐 Authentication & Setup
+## Authentication & Setup
 
 The API is a single GraphQL endpoint. Authenticate every request with a workspace **API key** sent in the `x-api-key` header. Each API key is tied to a single workspace, and all queries are automatically scoped to that workspace.
 
@@ -24,15 +24,30 @@ x-api-key: <YOUR_API_KEY>
 Content-Type: application/json
 ```
 
-You can also explore the API interactively in Apollo Studio by visiting the endpoint in a browser. You will be redirected to a sign-in page (`/public/v1/graphql/auth`) where you can enter your API key.
+Visiting the endpoint in a browser opens the API explorer's authentication flow at `/public/v1/graphql/auth`. Automatic schema discovery may be disabled; use the documented queries below if your client cannot load a schema.
+
+Keep workspace API keys out of shared code, screenshots, and public client-side applications.
 
 :::note
 Requests are rate limited to **100 requests per 5 minutes** per IP address.
 :::
 
+### Make a request
+
+Replace `YOUR_WORKSPACE_API_KEY` with the key for the workspace you want to query:
+
+```bash
+curl 'https://api.preimage.ai/public/v1/graphql' \
+  --header 'Content-Type: application/json' \
+  --header 'x-api-key: YOUR_WORKSPACE_API_KEY' \
+  --data '{"query":"query { workspace { id name } }"}'
+```
+
+Successful query results are returned under `data`. Also inspect the response's `errors` field: a GraphQL request can return HTTP 200 while reporting a query error. Replace example IDs such as `scan123` with IDs returned for your workspace.
+
 ---
 
-## 📦 Data Model Overview
+## Data Model Overview
 
 ```
 Workspace
@@ -55,7 +70,7 @@ There is no root `projects`, `inputs`, `outputs`, or `files` list query — thos
 
 ---
 
-## 🔍 Usage Scenarios
+## Usage Scenarios
 
 ### 1. Get All Projects in Your Workspace
 
@@ -218,7 +233,7 @@ query {
 
 ---
 
-## 🧪 Output Field Reference
+## Output Field Reference
 
 | Field | Description |
 |-------|-------------|
@@ -241,9 +256,20 @@ query {
 
 ---
 
-## 🧠 Best Practices
+## Best Practices
 
 - Use nested queries (workspace → project → scan → outputs) to reduce the number of requests.
 - Always fetch by `id` where possible to reduce response size.
 - Use the `metadata` field (type `Json`) to read additional properties stored on records.
 - Stay within the rate limit of 100 requests per 5 minutes.
+
+## Troubleshooting
+
+| Problem | Check |
+| --- | --- |
+| Authentication or access error | Use the correct workspace key and include the `x-api-key` header. |
+| Unknown field or query error | Follow the documented nesting and field names; inspect the `errors` response. |
+| Record unavailable | Check the ID and whether the record belongs to the workspace tied to your key. |
+| Too many requests | Slow down requests to stay within the per-IP rate limit. |
+
+For help, email [support@preimage.ai](mailto:support@preimage.ai) with the operation, error message, and approximate request time. Remove the API key from anything you send.

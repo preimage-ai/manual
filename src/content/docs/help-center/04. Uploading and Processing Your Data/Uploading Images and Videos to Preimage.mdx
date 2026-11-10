@@ -4,7 +4,7 @@ sidebar:
     order: 1
 ---
 
-Uploading your scan data is the first step toward generating precise 3D models, virtual walkthroughs, and architectural drawings with Preimage. Follow this simple guide to get started.
+Create a scan in the intended project, select its input type, and choose the outputs you need. Check the capture date and alignment reference before submitting.
 
 ## Uploading Scans  
 
@@ -16,9 +16,10 @@ Watch the video tutorial below, or follow the step-by-step guide.
     src="https://www.youtube.com/embed/GPe6PB8yYGM?si=UwtJXAoD1l1lwtnP"
     title="Preimage Upload Tutorial"
     style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
-    frameborder="0"
+    loading="lazy"
+    frameBorder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    allowfullscreen
+    allowFullScreen
   ></iframe>
 </div>
 
@@ -36,7 +37,7 @@ From your project dashboard, select the **“+ New Scan”** button.
 ### 2. Choose Your Scan Type  
 You can upload various types of scan data:  
 - 360° Video  
-- 360° Image  
+- Drone Photographs
 - Point Cloud (LiDAR or photogrammetry)  
 
 ![Scan Types](../../../../assets/hc-images/inputs.png)
@@ -85,13 +86,18 @@ A summary screen appears showing:
 
 ### 7. Click “Create”  
 Preimage will begin processing your scan.  
-Outputs are typically ready within **2–3 hours**.  
+Automated outputs are delivered within **3 hours after upload is complete**. Service outputs take **1–2 days on average**. You can close the browser once upload and submission are confirmed.
 
 ---
 
-## Supported Upload Formats  
+## Supported Upload Formats
 
-- Insta360, GoPro, Ricoh Theta  
-- .mp4, .mov, .e57, .ply, .las, .laz, .xyz, .jpg, .png  
-- GPS + IMU data (for video georeferencing)  
-- Drone photos and videos  
+| Scan input | Accepted files | File-count limit |
+| --- | --- | --- |
+| **360° video** | MP4 or INSV. MP4 must be a complete stitched panorama at 2:1. Include both original files for paired INSV recordings. | 5 files |
+| **Drone photographs** | JPG or JPEG, with original EXIF metadata and one camera model per scan. | 2,000 photographs |
+| **Point cloud** | PLY, LAS, LAZ, E57, PTS, or XYZ. Check units, coordinates, and color information. | 5 files |
+
+For 360° capture, supported cameras are **Insta360 X3, X4, X5, and ONE RS**. Timelapse uploads require supported INSV recordings. Floorplans and supporting files have separate upload controls and restrictions.
+
+See [Upload Troubleshooting](../troubleshooting-upload-issues/) for rejected files, pairing issues, and interrupted transfers.

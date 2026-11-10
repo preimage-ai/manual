@@ -1,14 +1,14 @@
 ---
-title: Preimage AI Manual
-description: Unlock the Future of 3D Digital Twins. Revolutionize how you interact with the world by seamlessly creating 3D digital spaces of real-world environments, powered by Preimage's AI-based photogrammetry engine.
+title: Preimage — 3D Spatial AI
+description: Guides for capturing sites, exploring 3D data, tracking progress, and integrating Preimage into your workflows.
 template: splash
 hero:
-  tagline: Unlock the Future of 3D Digital Twins with Preimage's New Age Photogrammetry
+  tagline: Capture, explore, and understand your sites in 3D.
   image:
     file: ../../assets/logo.svg
   actions:
     - text: Read the Docs
-      link: /public-api
+      link: /help-center/
       icon: right-arrow
       variant: secondary
     - text: See Changelog
@@ -17,30 +17,11 @@ hero:
       variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
 <CardGrid>
-  <a href="/help-center/" style={{ textDecoration: 'none' }}>
-    <Card title="Help Center" icon="seti:notebook">
-      Get started with Preimage AI and learn how to use our platform
-    </Card>
-  </a>
-
-  <a href="/faq/" style={{ textDecoration: 'none' }}>
-    <Card title="FAQ" icon="seti:notebook">
-      Common questions and answers about Preimage AI
-    </Card>
-  </a>
-
-  <a href="/public-api/" style={{ textDecoration: 'none' }}>
-    <Card title="API Docs" icon="seti:notebook">
-      Explore how to use Preimage AI’s API with example queries and workflows
-    </Card>
-  </a>
-
-  <a href="/changelog/" style={{ textDecoration: 'none' }}>
-    <Card title="Changelog" icon="seti:notebook">
-      Stay updated on the latest features and improvements in Preimage AI
-    </Card>
-  </a>
+  <LinkCard title="Help Center" href="/help-center/" description="Capture a site, upload a scan, and review your results." />
+  <LinkCard title="FAQ" href="/faq/" description="Check supported formats, accuracy, access, and troubleshooting." />
+  <LinkCard title="API reference" href="/public-api/" description="Connect your tools with the workspace GraphQL API." />
+  <LinkCard title="Changelog" href="/changelog/" description="See recent product and processing updates." />
 </CardGrid>

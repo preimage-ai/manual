@@ -4,58 +4,36 @@ sidebar:
     order: 1
 ---
 
-Preimage transforms your 360° video walkthroughs into detailed, measurable 3D reconstructions. To ensure accurate and high-quality results, follow these best practices for walking, camera setup, and capture environments—whether you're using a handheld, helmet-mounted, or vehicle-mounted camera.
+Use this guide to plan a connected 360° walkthrough with enough coverage for reconstruction and review.
 
-## Setup Instructions
+## Supported cameras
 
-**1. Handheld or Helmet-Mounted 360 Cameras**
-- **Recommended Cameras**: Insta360 X4/X5, Ricoh Theta Z1, GoPro Max.
-- **Mounting**: Use a helmet mount or hold the camera on a selfie stick extended above head height (ideally ~1.6m).
+Preimage supports **Insta360 X3, X4, X5, and ONE RS** cameras. Use the [Preimage Android app](https://play.google.com/store/apps/details?id=com.preimageai.capture) to connect a supported camera and manage recordings. See [Connecting Your Camera and Recording](../../08-mobile-app-capture-and-view/connecting-your-camera-and-recording/).
 
-![image](../../../../assets/hc-images/upload1.png)
+Keep the original INSV files, including both files when a recording is split into front- and back-camera parts. If you export MP4, use a complete stitched 360° panorama with a **2:1** width-to-height ratio.
 
-- **Positioning**: Ensure your body is not blocking the camera. Keep the camera upright—slight tilts are okay; the software auto-corrects vertical angles.
+## Before recording
 
-**2. Vehicle-Mounted Cameras**
-- **Use a Telescopic Mount**: Extend to 10+ feet to avoid capturing the vehicle in the lower field of view.
-- **Keep Movement Smooth**: Use gimbals or shock absorbers to minimize vibrations on bumpy terrain.
+- Clean the lenses and check camera battery and storage.
+- Identify the floor and areas you need to capture, including routes that connect them.
+- Check lighting in corridors, corners, stairwells, and enclosed rooms.
+- Decide which floorplan, earlier scan, or other reference the new scan should align with.
+- Record independent check distances if you will use the scan for measurements.
 
-<br/>
+## During the walkthrough
 
-## Walking Tips
+Keep the camera upright and clear of your body, hands, and equipment. Walk slowly and steadily. Cover rooms as well as the connections between them, and take care at doorways and changes in lighting.
 
-To create high-quality reconstructions, it’s crucial to capture stable, feature-rich footage with enough overlap and spatial continuity.
+![Camera position for a site walkthrough](../../../../assets/hc-images/upload1.png)
 
-**1. Ideal Walk Style**
+Capture important surfaces from more than one position. Revisit recognizable locations where practical to connect your route. Avoid abrupt turns, motion blur, and long gaps between connected areas.
 
-![image](../../../../assets/hc-images/upload2.png)
+![Overlapping routes through rooms and corridors](../../../../assets/hc-images/upload2.png)
 
-- Walk **slowly** (below average pace) and at a **consistent speed**.
-- **Keep your head steady** – avoid looking around too much.
-- Take **linear paths** like “mopping the floor” or grid-based coverage.
-- **Pause briefly** in low-light or detailed areas for clearer frames.
+## Before leaving the site
 
-**2. Movement Spacing (for interval capture or 360 photos)**
+Check that every required area was recorded and the files are readable. Revisit dark, blurry, or missed areas while you still have access. Glass, mirrors, repetitive surfaces, moving people, and hidden areas may need additional coverage.
 
-- **Open spaces**: 1 image every 100–500 sq. ft.
-- **Hallways or small rooms**: every 3–5 steps.
-- **Doorways**: one shot just before, one at the threshold, and one after.
-- **Corners and turns**: take extra photos to ensure overlap.
+For multiple floors, keep captures organized by floor and date. Retain the original recordings until the upload and outputs have been checked.
 
-<br/>
-
-## Do's and Don’ts
-
-**Do**
-
-- Clean your lens before starting.
-- Use portable lighting in dim or enclosed spaces.
-- Capture GPS + IMU data when outdoors or in large indoor spaces.
-- Take overlapping footage—reduces risk of Not Aligned (NA) or Aligned-but-Not-Connected (ANC) issues.
-
-**Don’t**
-
-- Don’t rush or swing the camera.
-- Don’t block the camera with your hand, helmet, or objects.
-- Don’t shoot in very low-light without additional lighting.
-- Don’t rely solely on GPS indoors—accuracy degrades significantly.
+Next: [Upload a scan](../../04-uploading-and-processing-your-data/uploading-images-and-videos-to-preimage/).

@@ -4,40 +4,30 @@ sidebar:
     order: 4
 ---
 
-Having trouble with uploads? Here’s how to resolve common problems.
+Start by checking whether the files are still uploading or the scan has already been submitted for processing. The next step depends on that distinction.
 
-## Upload stuck or not starting?
+## The upload will not start or stops progressing
 
-- Ensure a **stable internet connection**
-- Avoid navigating away from the browser while uploading
-- Try switching to Chrome if using a different browser
+1. Check your connection and keep the upload session open.
+2. Confirm that you selected the correct input type and that the files are readable locally.
+3. Check the file-count limit shown by the uploader.
+4. Record the error before retrying. If a scan already exists, reopen it to check its status before creating another one.
 
-<br/>
+## A file is rejected
 
-## "Unsupported File Type" error?
+| Input | Check |
+| --- | --- |
+| **360° MP4** | The video must be a complete stitched 360° panorama at 2:1, without cropping or reframing. |
+| **INSV** | Include both original files for paired recordings. Timelapse capture requires a supported INSV recording. |
+| **Drone photos** | Use JPEG files with original EXIF metadata and one camera model per scan. |
+| **Point cloud** | Use a supported format and check the coordinate system, units, and file structure. |
 
-- Double-check that you're uploading one of the following:
-    - `.mp4` for 360 video
-    - `.jpg` / `.jpeg` / `.png` for 360 photos
-    - `.las`, `.ply`, `.e57` for point clouds
-    - `.json` for metadata and control points
-- Make sure filenames don't have special characters like `&`, `%`, or `#`
+See the [supported formats and file limits](/faq/#uploads-and-processing). Renaming an extension does not convert the contents of a file.
 
-<br/>
+## The upload finished but an output failed
 
-## Processing failure?
+This is a processing issue. Check the affected output and follow [Troubleshooting Processing Errors](../../10-faqs-and-troubleshooting/troubleshooting-processing-errors/). Missing GPS alone does not explain every processing failure.
 
-- This can happen if:
-    - The video is too dark or blurry
-    - GPS or IMU data is missing for outdoor videos
-    - There’s insufficient overlap in images
-- Solution:
-    - Try a **shorter video** or clean up your data and **re-upload**
-    - Ensure good lighting and stable capture in future sessions
+## Ask for help
 
- <br/> 
-
-## Still stuck?
-
-If you’ve tried all the above, reach out via:
- [support@preimage.ai](mailto:support@preimage.ai)
+Send [support@preimage.ai](mailto:support@preimage.ai) the scan link, exact error, filenames, file types, and camera model or scanner export details. Retain the originals for investigation.
