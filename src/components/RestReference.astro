@@ -1,0 +1,94 @@
+---
+import spec from '../data/rest-openapi.json';
+import 'swagger-ui-dist/swagger-ui.css';
+
+const operations = Object.entries(spec.paths).flatMap(([path, methods]) =>
+  Object.entries(methods).map(([method, operation]) => ({ path, method, ...operation }))
+);
+---
+
+<div class="rest-reference not-content">
+  <noscript>Enable JavaScript to use Swagger, or use the endpoint index and downloadable OpenAPI specification below.</noscript>
+  <div id="rest-swagger" aria-label="REST API endpoint explorer" aria-busy="true">
+    <p class="loading-message">Loading the endpoint explorer…</p>
+  </div>
+  <p id="rest-load-error" hidden>
+    The endpoint explorer could not load. Use the endpoint index below or
+    <a href="/public-api/rest/openapi.json" download="preimage-rest-openapi.json">download the OpenAPI specification</a>.
+  </p>
+</div>
+
+<details class="endpoint-index">
+  <summary>Endpoint index</summary>
+  <p>Find an operation by its method and path. Expand it in the explorer for parameters and schemas.</p>
+  <ul>
+    {operations.map(operation => (
+      <li><a href={`#/${encodeURIComponent(operation.tags[0])}/${operation.operationId}`}>
+        <code>{operation.method.toUpperCase()} {operation.path}</code>
+      </a> — {operation.summary}</li>
+    ))}
+  </ul>
+</details>
+
+<script>
+  async function mountReference() {
+    const root = document.getElementById('rest-swagger');
+    if (!root || root.dataset.mounted) return;
+    root.dataset.mounted = 'true';
+    try {
+      const { default: SwaggerUI } = await import('swagger-ui-dist/swagger-ui-bundle.js');
+      SwaggerUI({
+        domNode: root,
+        url: '/public-api/rest/openapi.json',
+        deepLinking: true,
+        filter: true,
+        docExpansion: 'list',
+        defaultModelsExpandDepth: -1,
+        defaultModelExpandDepth: 2,
+        displayRequestDuration: true,
+        persistAuthorization: false,
+        tryItOutEnabled: false,
+        validatorUrl: null,
+        onComplete: () => root.setAttribute('aria-busy', 'false'),
+      });
+    } catch {
+      root.hidden = true;
+      document.getElementById('rest-load-error')?.removeAttribute('hidden');
+    }
+  }
+  mountReference();
+  document.addEventListener('astro:page-load', mountReference);
+</script>
+
+<style is:global>
+  .rest-reference { margin-block: 1.5rem; padding: 1rem; border: 1px solid var(--sl-color-gray-5); border-radius: .75rem; background: #fff; color: #263347; color-scheme: light; }
+  .rest-reference .loading-message { color: #263347; }
+  .rest-reference .swagger-ui { font-family: var(--sl-font); }
+  .rest-reference .swagger-ui .wrapper { padding-inline: 0; }
+  .rest-reference .swagger-ui .information-container { display: none; }
+  .rest-reference .swagger-ui .opblock-tag { font-size: 1.2rem; }
+  .rest-reference .swagger-ui .opblock .opblock-summary-path { font-size: .85rem; overflow-wrap: anywhere; min-width: 0; }
+  .rest-reference .swagger-ui .opblock-summary { flex-wrap: wrap; gap: .25rem; }
+  .rest-reference .swagger-ui .opblock .opblock-summary-description { min-width: 8rem; }
+  .rest-reference .swagger-ui .opblock-body { overflow-x: auto; }
+  .rest-reference .swagger-ui .opblock.opblock-get .opblock-summary-method { background: #1264a3; }
+  .rest-reference .swagger-ui .opblock.opblock-post .opblock-summary-method { background: #147a50; }
+  .rest-reference .swagger-ui .opblock.opblock-put .opblock-summary-method { background: #91530d; }
+  .rest-reference .swagger-ui .opblock.opblock-delete .opblock-summary-method { background: #b52c2c; }
+  .rest-reference .swagger-ui .opblock.opblock-patch .opblock-summary-method { background: #13735a; }
+  .rest-reference .swagger-ui .btn.authorize { color: #147a50; border-color: #147a50; }
+  .rest-reference .swagger-ui .btn.authorize svg { fill: #147a50; }
+  .rest-reference .swagger-ui .scheme-container { padding: 1rem; box-shadow: none; background: #f4f6fa; }
+  .rest-reference .swagger-ui input, .rest-reference .swagger-ui select, .rest-reference .swagger-ui textarea { color: #263347; background-color: #fff; }
+  .rest-reference .swagger-ui :focus-visible { outline: 3px solid #264a9e; outline-offset: 2px; }
+  .rest-reference .swagger-ui .opblock-tag, .rest-reference .swagger-ui .opblock { scroll-margin-top: 6rem; }
+  .endpoint-index { margin-top: 1.5rem; }
+  .endpoint-index summary { cursor: pointer; font-weight: 600; }
+  @media (min-width: 72rem) { :root:has(.rest-reference) { --sl-content-width: 70rem; } }
+  @media (max-width: 40rem) {
+    .rest-reference { padding: .5rem; }
+    .rest-reference .swagger-ui .opblock .opblock-summary-method { min-width: 3.5rem; font-size: .7rem; }
+    .rest-reference .swagger-ui .opblock .opblock-summary-path { font-size: .75rem; }
+    .rest-reference .swagger-ui .opblock-summary-description { flex-basis: 100%; }
+  }
+</style>

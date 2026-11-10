@@ -226,9 +226,9 @@ Confirm that the model is aligned to the capture before assessing differences. S
 
 ### Can I integrate Preimage with another system?
 
-Preimage provides a **GraphQL API** authenticated with a workspace API key in the `x-api-key` header. Queries are scoped to that workspace and can retrieve project, scan, output, and annotation data. API access depends on your plan and workspace setup.
+Preimage provides **GraphQL and REST APIs**. GraphQL uses a workspace API key in the `x-api-key` header to query project, scan, output, and annotation data. REST v2 uses a bearer token in the `Authorization` header for resource-based workflows. Contact Preimage to arrange REST access. API access depends on your plan, permissions, and workspace setup.
 
-Start with the [Public API reference](/public-api/) for the endpoint, supported operations, and examples. For a named third-party integration or custom automation, confirm the required workflow with Preimage rather than assuming that a direct connector is available.
+Start with the [API overview](/public-api/overview/), [GraphQL reference](/public-api/), or [REST Swagger reference](/public-api/rest/). For a named third-party integration or custom automation, confirm the required workflow with Preimage rather than assuming that a direct connector is available.
 
 ## Collaboration and privacy
 

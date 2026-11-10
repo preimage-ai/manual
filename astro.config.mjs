@@ -88,13 +88,12 @@ export default defineConfig({
           },
           {
             label: "Public API",
-            link: "/public-api",
+            link: "/public-api/overview/",
             icon: "forward-slash",
             items: [
-              {
-                label: "Public API",
-                autogenerate: { directory: "public-api" },
-              },
+              { label: "API overview", link: "/public-api/overview/" },
+              { label: "GraphQL reference", link: "/public-api/" },
+              { label: "REST reference · Swagger", link: "/public-api/rest/" },
             ],
           },
         ]),

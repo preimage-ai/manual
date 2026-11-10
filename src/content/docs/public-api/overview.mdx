@@ -1,0 +1,30 @@
+---
+title: API overview
+description: Choose the GraphQL or REST API for your Preimage integration, and understand how each authenticates requests.
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+Connect Preimage to your own tools to retrieve site data, monitor scans, and automate project workflows.
+
+<CardGrid>
+  <LinkCard title="GraphQL API" href="/public-api/" description="Query projects, scans, outputs, files, and annotations with a workspace API key." />
+  <LinkCard title="REST API · Swagger" href="/public-api/rest/" description="Explore REST v2 operations, request parameters, and response schemas." />
+</CardGrid>
+
+## Choose an API
+
+| | GraphQL | REST v2 |
+| --- | --- | --- |
+| Best suited to | Reading related workspace data in a single query | Resource-based workflows, including project and scan management |
+| Endpoint | `https://api.preimage.ai/public/v1/graphql` | `https://api.preimage.ai/v2` |
+| Authentication | Workspace API key in `x-api-key` | Bearer token in `Authorization` |
+| Reference | [Queries and examples](/public-api/) | [Swagger endpoint explorer](/public-api/rest/) |
+
+These APIs use different credentials. A GraphQL workspace API key is not a REST bearer token. Access to operations depends on your workspace, role, and enabled features.
+
+## Get access
+
+For GraphQL, use the API key for the workspace you want to query. For REST access and token setup, contact [support@preimage.ai](mailto:support@preimage.ai) with your intended workflow and workspace.
+
+Keep API keys and bearer tokens in your server-side environment. Do not include them in public frontend code or shared examples.
