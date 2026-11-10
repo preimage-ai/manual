@@ -24,8 +24,9 @@ export default defineConfig({
     starlight({
       title: "Preimage",
       logo: {
-        src: "./src/assets/logo.svg",
-        replacesTitle: false,
+        dark: "./src/assets/preimage-logo-dark.svg",
+        light: "./src/assets/preimage-logo-light.svg",
+        replacesTitle: true,
       },
       customCss: [
         "./src/styles/tailwind.css",
