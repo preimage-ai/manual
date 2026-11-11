@@ -23,6 +23,17 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "Preimage",
+      favicon: "/preimage-icon.svg",
+      head: [
+        {
+          tag: "link",
+          attrs: { rel: "icon", type: "image/png", sizes: "32x32", href: "/preimage-icon-32.png" },
+        },
+        {
+          tag: "link",
+          attrs: { rel: "apple-touch-icon", sizes: "180x180", href: "/preimage-apple-touch-icon.png" },
+        },
+      ],
       logo: {
         dark: "./src/assets/preimage-logo-dark.svg",
         light: "./src/assets/preimage-logo-light.svg",
